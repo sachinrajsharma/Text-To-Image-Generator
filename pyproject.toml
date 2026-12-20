@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "text-to-image-generator"
+version = "0.1.0"
+description = "Self-learning, CPU-friendly text to image generator for low-resource machines"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+dependencies = ["Pillow>=9.0"]
+
+[project.optional-dependencies]
+diffusion = ["torch", "diffusers", "transformers", "accelerate"]
+
+[project.scripts]
+t2i = "t2i.cli:main"
+
+[tool.setuptools]
+packages = ["t2i"]
+
+[tool.setuptools.package-data]
+t2i = ["data/*.json"]
