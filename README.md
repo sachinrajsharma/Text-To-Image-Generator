@@ -97,6 +97,10 @@ More parameters only help if they change the result, so each one is tied to some
 | contrast, grain, symmetry | applied to the pixels (mirror and kaleidoscope layouts) | not used |
 | motif, era/finish, quality boosters | not used | words in the prompt (also useful for other tools via `t2i prompt`) |
 
+![v0.2 parameter sheet](docs/v2_parameters_sheet.jpg)
+
+*Each row changes one parameter and holds the rest fixed (procedural backend, same seed).*
+
 Feedback only teaches the engine about parameters that actually affected the image you rated, so the extra
 dimensions do not add noise to learning. Parameter files from v0.1 still work.
 
