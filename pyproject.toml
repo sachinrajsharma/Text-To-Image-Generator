@@ -9,7 +9,7 @@ description = "Self-learning, CPU-friendly text to image generator for low-resou
 readme = "README.md"
 requires-python = ">=3.9"
 license = { text = "MIT" }
-dependencies = ["Pillow>=9.0"]
+dependencies = ["Pillow>=9.0", "numpy>=1.21"]
 
 [project.optional-dependencies]
 diffusion = ["torch", "diffusers", "transformers", "accelerate"]

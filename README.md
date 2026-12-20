@@ -86,6 +86,23 @@ Open a pull request adding it under `community/`. Maintainers fold reviewed file
 `t2i/data/community_prior.json` (`t2i merge` caps each file's influence so no single contributor can dominate),
 and every new install starts from that shared prior. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
+## Named objects in about a second
+
+If your idea contains a known object (`apple, pear, orange, lemon, tomato, egg, ball, bottle, vase, mug`),
+the procedural backend draws it as a **3D-shaded object** (diffuse + specular + rim light, floor, contact shadow and
+reflection) in 0.5 to 2 seconds on a CPU, styled by the same parameters: palette sets the studio colours, lighting
+sets the light direction and mood, composition places it, contrast and grain finish it.
+
+```powershell
+t2i generate "a red apple" -n 3
+```
+
+![objects](docs/objects.jpg)
+
+These are clean stylised renders, not photographs. For photographic realism of anything else, the diffusion backend
+is the only option, and it is slow on old CPUs (see above). New objects are one small function in `t2i/objects.py`.
+Needs `numpy`, which is installed automatically.
+
 ## What the v0.2 parameters do
 
 More parameters only help if they change the result, so each one is tied to something real:

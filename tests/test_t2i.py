@@ -158,5 +158,32 @@ class V2Tests(unittest.TestCase):
         self.assertNotIn("motif", sk)
 
 
+class ObjectTests(unittest.TestCase):
+    def test_detect_object(self):
+        from t2i.objects import OBJECTS, detect_object
+        self.assertEqual(detect_object("a red apple on a table"), "apple")
+        self.assertEqual(detect_object("coffee cup"), "mug")
+        self.assertIsNone(detect_object("bakery logo"))
+        self.assertGreaterEqual(len(OBJECTS), 10)
+
+    def test_every_object_renders_and_is_deterministic(self):
+        from t2i.objects import OBJECTS, render_object
+        v = PromptEngine().from_index(3).values
+        for k in OBJECTS:
+            a = render_object(k, v, (120, 100), seed=2)
+            self.assertEqual(a.size, (120, 100))
+        self.assertEqual(render_object("apple", v, (96, 80), seed=5).tobytes(),
+                         render_object("apple", v, (96, 80), seed=5).tobytes())
+
+    def test_generate_uses_object_and_feedback_ignores_style(self):
+        from t2i.studio import skipped_dims
+        with tempfile.TemporaryDirectory() as d:
+            st = Studio(Path(d) / "h")
+            rec = st.generate("a red apple", n=1, out_dir=Path(d) / "o", seed=1)[0]
+            self.assertEqual(rec["object"], "apple")
+            self.assertIn("visual_style_and_medium", skipped_dims(rec))
+            self.assertNotIn("lighting_and_atmosphere", skipped_dims(rec))
+
+
 if __name__ == "__main__":
     unittest.main()

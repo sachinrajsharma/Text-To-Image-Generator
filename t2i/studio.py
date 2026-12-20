@@ -10,6 +10,16 @@ from pathlib import Path
 from .engine import GENERATED_PALETTE, RENDER_ONLY, TEXT_ONLY, PromptEngine, Selection
 from .learning import Learner, home_dir
 
+try:
+    from .objects import detect_object
+except ImportError:   # numpy missing: objects unavailable, abstract renderer still works
+    def detect_object(text):
+        return None
+
+# Dimensions the object renderer ignores, so feedback on object images must not teach them.
+OBJECT_IGNORED = {"visual_style_and_medium", "camera_and_optics", "texture_and_material", "symmetry",
+                  "detail_level", "motif", "era_finish", "quality_boost"}
+
 # How a rating becomes a reward. 3 is neutral-ish, 1 is a clear dislike.
 RATING_TO_REWARD = {1: 0.0, 2: 0.2, 3: 0.5, 4: 0.8, 5: 1.0}
 LOSER_REWARD = 0.3     # non-picked candidates are a weak negative, not a hard one
@@ -18,6 +28,8 @@ LOSER_REWARD = 0.3     # non-picked candidates are a weak negative, not a hard o
 def skipped_dims(rec: dict) -> set:
     """Dimensions that did not influence this image, so feedback must not teach about them."""
     skip = set(TEXT_ONLY) if rec.get("backend") == "procedural" else set(RENDER_ONLY)
+    if rec.get("object"):
+        skip |= OBJECT_IGNORED
     if rec["values"].get("color_palette") != "custom_generated":
         skip |= GENERATED_PALETTE
     return skip
@@ -81,9 +93,15 @@ class Studio:
             positive, negative = self.engine.to_prompt(sel, idea)
             size = self.engine.size_for(profile, sel.values["aspect_ratio"])
             t0 = time.time()
+            obj = None
             if backend == "procedural":
-                from .procedural import render
-                img = render(sel.values, size, seed=s)
+                obj = detect_object(idea)
+                if obj:   # a nameable subject: draw it in 3D, styled by the same parameters
+                    from .objects import render_object
+                    img = render_object(obj, sel.values, size, seed=s)
+                else:
+                    from .procedural import render
+                    img = render(sel.values, size, seed=s)
             elif backend == "diffusion":
                 from .diffusion import generate as dgen
                 img = dgen(positive, negative, size, s, model=model, steps=steps)
@@ -94,7 +112,7 @@ class Studio:
             img.save(path, optimize=True)
             rec = {"type": "image", "id": image_id, "batch": batch, "time": int(time.time()),
                    "idea": idea, "values": sel.values, "negatives": sel.negatives, "seed": s,
-                   "backend": backend, "profile": profile, "path": str(path),
+                   "backend": backend, "object": obj, "profile": profile, "path": str(path),
                    "prompt": positive, "negative_prompt": negative, "seconds": round(time.time() - t0, 2)}
             self._append(rec)
             results.append(rec)
