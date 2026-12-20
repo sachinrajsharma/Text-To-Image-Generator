@@ -19,9 +19,11 @@ It runs on a plain CPU with under 8 GB of RAM, and it gets better the more it is
 
 It has two parts that work together:
 
-1. **Prompt engine** — a compact parameter file (`t2i/data/prompt_parameters.json`) with 10 dimensions
-   (domain, style, composition, camera, lighting, palette, texture, environment, mood, aspect ratio).
-   Their combinations give **8.64 trillion** unique, reproducible prompts from under 50 KB of data.
+1. **Prompt engine** — a compact parameter file (`t2i/data/prompt_parameters.json`) with **20 dimensions and 378 values**:
+   the original 10 (domain, style, composition, camera, lighting, palette, texture, environment, mood, aspect ratio)
+   plus 10 added in v0.2: palette hue (24), colour harmony (8), tone (6), detail level, contrast, grain, symmetry,
+   motif (60), era/finish (30) and quality boosters (25). Their combinations give **1.88 x 10^23** unique,
+   reproducible prompts (`t2i count`) from about 60 KB of data and no extra hardware.
 2. **Two image backends**
    - `procedural` (default): pure Pillow, no downloads, ~1-5 s per image on CPU. It turns the parameters into
      finished **design artwork**: backgrounds, hero banners, glass UI/dashboard mockups, blueprints, isometric scenes,
@@ -83,6 +85,23 @@ t2i export my_learning.json      # counts only, safe to read before you share
 Open a pull request adding it under `community/`. Maintainers fold reviewed files into
 `t2i/data/community_prior.json` (`t2i merge` caps each file's influence so no single contributor can dominate),
 and every new install starts from that shared prior. See [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## What the v0.2 parameters do
+
+More parameters only help if they change the result, so each one is tied to something real:
+
+| Parameter | Procedural backend | Diffusion backend |
+|---|---|---|
+| palette hue / harmony / tone | builds a colour-theory palette (when palette is `custom_generated`): 24 x 8 x 6 = 1,152 extra palettes | words in the prompt |
+| detail level | scales how many shapes and strokes are drawn | word in the prompt |
+| contrast, grain, symmetry | applied to the pixels (mirror and kaleidoscope layouts) | not used |
+| motif, era/finish, quality boosters | not used | words in the prompt (also useful for other tools via `t2i prompt`) |
+
+Feedback only teaches the engine about parameters that actually affected the image you rated, so the extra
+dimensions do not add noise to learning. Parameter files from v0.1 still work.
+
+A note on "a million parameters": there are only 378 *values*, and a hand-written list of a million would be noise.
+What grows to astronomical size is the number of distinct configurations, and that is what produces variety.
 
 ## Make it yours
 

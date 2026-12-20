@@ -62,7 +62,7 @@ def cmd_stats(st: Studio, args) -> None:
     if not L.state["feedback_events"]:
         print("Nothing learned yet. Generate, then run `t2i pick` or `t2i rate`.")
         return
-    for dim in DIMENSIONS:
+    for dim in st.engine.dims:
         rows = L.top(dim, args.domain, 3)
         if rows:
             print(f"\n{dim}")

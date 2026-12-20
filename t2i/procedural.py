@@ -12,7 +12,7 @@ import hashlib
 import math
 import random
 
-from PIL import Image, ImageChops, ImageDraw, ImageFilter
+from PIL import Image, ImageChops, ImageDraw, ImageEnhance, ImageFilter, ImageOps
 
 SUPERSAMPLE = 2
 MAX_PIXELS = 2600 * 1500  # supersampled canvas cap, keeps RAM under ~100 MB
@@ -59,6 +59,57 @@ def palette_for(name: str) -> list:
         hue = (base + (0.08 if i == 3 else 0.0)) % 1.0
         out.append(tuple(int(c * 255) for c in colorsys.hsv_to_rgb(hue, s, v)))
     return out
+
+
+HARMONY_OFFSETS = {   # hue offsets (degrees) for [mid, mid2, accent]
+    "monochrome": (0, 0, 0), "analogous": (-25, 25, 50), "complementary": (0, 15, 180),
+    "split_complementary": (150, 210, 180), "triadic": (120, 240, 120), "tetradic": (90, 180, 270),
+    "warm_cool_contrast": (-20, 180, 160), "accent_on_neutral": (0, 0, 180),
+}
+TONES = {"pastel": (0.42, 1.0), "muted": (0.5, 0.85), "vivid": (0.95, 1.0), "deep": (0.85, 0.72),
+         "earthy": (0.55, 0.78), "bright": (0.8, 1.05)}
+
+
+def generated_palette(hue: int, harmony: str, tone: str) -> list:
+    """Colour-theory palette: [dark, mid, mid2, accent, light]. 24 hues x 8 harmonies x 6 tones."""
+    sm, vm = TONES.get(tone, (0.8, 1.0))
+    o1, o2, o3 = HARMONY_OFFSETS.get(harmony, (0, 0, 180))
+    hsv = lambda dh, s, v: tuple(int(255 * c) for c in colorsys.hsv_to_rgb(((hue + dh) % 360) / 360.0,
+                                                                          min(1, max(0, s * sm)), min(1, max(0, v * vm))))
+    neutral = harmony == "accent_on_neutral"
+    mid_s = 0.12 if neutral else 0.8
+    return [hsv(0, 0.9 if not neutral else 0.15, 0.2), hsv(o1, mid_s, 0.55), hsv(o2, mid_s * 0.85, 0.82),
+            hsv(o3, 1.0, 1.0), hsv(0, 0.1, 0.98)]
+
+
+def palette_from_values(values: dict) -> list:
+    name = values["color_palette"]
+    if name == "custom_generated" and "palette_hue" in values:
+        return generated_palette(int(values["palette_hue"].split("_")[-1]),
+                                 values.get("palette_harmony", "analogous"), values.get("palette_tone", "vivid"))
+    return palette_for(name)
+
+
+DETAIL = {"minimal": 0.45, "light": 0.75, "balanced": 1.0, "rich": 1.3, "intricate": 1.6}
+CONTRAST = {"soft": 0.85, "gentle": 0.95, "natural": 1.0, "punchy": 1.15, "dramatic": 1.3}
+GRAIN_ADD = {"no": None, "fine": 0.03, "film": 0.06, "coarse": 0.12}
+
+
+def _first_word(v: str, table: dict, default: float):
+    return table.get(v.split("_")[0], default) if v else default
+
+
+def _symmetrize(img: Image.Image, mode: str) -> None:
+    w, h = img.size
+    if mode == "mirror_horizontal":
+        img.paste(ImageOps.mirror(img.crop((0, 0, w // 2, h))), (w - w // 2, 0))
+    elif mode == "mirror_vertical":
+        img.paste(ImageOps.flip(img.crop((0, 0, w, h // 2))), (0, h - h // 2))
+    elif mode == "quad_kaleidoscope":
+        q = img.crop((0, 0, w // 2, h // 2))
+        img.paste(ImageOps.mirror(q), (w - w // 2, 0))
+        img.paste(ImageOps.flip(q), (0, h - h // 2))
+        img.paste(ImageOps.flip(ImageOps.mirror(q)), (w - w // 2, h - h // 2))
 
 
 def style_family(style: str, domain: str) -> str:
@@ -463,9 +514,9 @@ def render(values: dict, size: tuple, seed: int = 0, supersample: int = SUPERSAM
         ss -= 1
     W, H = w * ss, h * ss
     rng = random.Random(seed)
-    pal = palette_for(values["color_palette"])
+    pal = palette_from_values(values)
     fx, fy = _focal(values["composition_and_framing"])
-    energy = _mood_energy(values["mood_and_tone"])
+    energy = min(1.0, _mood_energy(values["mood_and_tone"]) * _first_word(values.get("detail_level", ""), DETAIL, 1.0))
     lighting = values["lighting_and_atmosphere"]
     family = style_family(values["visual_style_and_medium"], values["domain_and_use_case"])
 
@@ -499,8 +550,16 @@ def render(values: dict, size: tuple, seed: int = 0, supersample: int = SUPERSAM
         _studio(img, pal, rng, fx, fy, energy, ss, lighting)
 
     _lighting_fx(img, pal, lighting, fx, fy, rng)
-    _grain(img, _grain_for(values["texture_and_material"]), seed)
+    if family in ("geometric", "organic", "lines", "iso"):
+        _symmetrize(img, values.get("symmetry", ""))
+    grain = _grain_for(values["texture_and_material"])
+    add = GRAIN_ADD.get(values.get("grain_level", "").split("_")[0], 0.0)
+    grain = 0.0 if add is None else grain + add
+    _grain(img, grain, seed)
     out = img.convert("RGB").resize((w, h), Image.LANCZOS)
+    c = _first_word(values.get("contrast_level", ""), CONTRAST, 1.0)
+    if c != 1.0:
+        out = ImageEnhance.Contrast(out).enhance(c)
     if family == "organic" or "sketch" in values["visual_style_and_medium"]:
         out = out.filter(ImageFilter.UnsharpMask(radius=1.2, percent=60, threshold=2))
     else:

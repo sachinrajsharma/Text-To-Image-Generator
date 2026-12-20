@@ -7,12 +7,20 @@ import time
 import uuid
 from pathlib import Path
 
-from .engine import DIMENSIONS, PromptEngine, Selection
+from .engine import GENERATED_PALETTE, RENDER_ONLY, TEXT_ONLY, PromptEngine, Selection
 from .learning import Learner, home_dir
 
 # How a rating becomes a reward. 3 is neutral-ish, 1 is a clear dislike.
 RATING_TO_REWARD = {1: 0.0, 2: 0.2, 3: 0.5, 4: 0.8, 5: 1.0}
 LOSER_REWARD = 0.3     # non-picked candidates are a weak negative, not a hard one
+
+
+def skipped_dims(rec: dict) -> set:
+    """Dimensions that did not influence this image, so feedback must not teach about them."""
+    skip = set(TEXT_ONLY) if rec.get("backend") == "procedural" else set(RENDER_ONLY)
+    if rec["values"].get("color_palette") != "custom_generated":
+        skip |= GENERATED_PALETTE
+    return skip
 
 
 class Studio:
@@ -101,7 +109,7 @@ class Studio:
             raise ValueError("rating must be 1-5")
         if self.rated(image_id):
             raise ValueError(f"{image_id} was already rated")
-        self.learner.reward(rec["values"], RATING_TO_REWARD[rating])
+        self.learner.reward(rec["values"], RATING_TO_REWARD[rating], skip=skipped_dims(rec))
         self.learner.save()
         self._append({"type": "feedback", "id": image_id, "rating": rating, "time": int(time.time())})
         return rec
@@ -119,7 +127,7 @@ class Studio:
             if self.rated(r["id"]):
                 continue
             is_win = r["id"] == win_id
-            self.learner.reward(r["values"], 1.0 if is_win else LOSER_REWARD)
+            self.learner.reward(r["values"], 1.0 if is_win else LOSER_REWARD, skip=skipped_dims(r))
             self._append({"type": "feedback", "id": r["id"], "rating": 5 if is_win else 2, "time": int(time.time())})
             n += 1
         self.learner.save()

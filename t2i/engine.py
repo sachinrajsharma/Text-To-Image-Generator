@@ -22,7 +22,36 @@ DIMENSIONS = [
     "environment_and_background",
     "mood_and_tone",
     "aspect_ratio",
+    # v2 controls. Optional: a parameter file without them still works.
+    "palette_hue",
+    "palette_harmony",
+    "palette_tone",
+    "detail_level",
+    "contrast_level",
+    "grain_level",
+    "symmetry",
+    "motif",
+    "era_finish",
+    "quality_boost",
 ]
+REQUIRED = DIMENSIONS[:10]
+
+# Which dimensions can influence which backend. Used so feedback only teaches
+# the engine about things that actually changed the image the user rated.
+TEXT_ONLY = {"motif", "era_finish", "quality_boost"}        # words in the prompt (diffusion / external tools)
+RENDER_ONLY = {"contrast_level", "grain_level", "symmetry"}  # pixel controls (procedural)
+GENERATED_PALETTE = {"palette_hue", "palette_harmony", "palette_tone"}  # only when palette is custom_generated
+
+HUE_NAMES = ["red", "orange", "yellow", "lime", "green", "spring green",
+             "cyan", "azure", "blue", "violet", "magenta", "rose"]
+
+
+def hue_of(token: str) -> int:
+    return int(token.split("_")[-1])
+
+
+def hue_name(token: str) -> str:
+    return HUE_NAMES[int(((hue_of(token) + 15) % 360) // 30)]
 
 # Words people use that point at a domain. Matched on whole words.
 DOMAIN_HINTS = {
@@ -76,7 +105,7 @@ class Selection:
     negatives: list = field(default_factory=list)
 
     def key(self) -> str:
-        return "|".join(self.values[d] for d in DIMENSIONS)
+        return "|".join(self.values[d] for d in DIMENSIONS if d in self.values)
 
 
 class PromptEngine:
@@ -86,17 +115,18 @@ class PromptEngine:
         self.params = self.raw["parameters"]
         self.profiles = self.raw.get("optimization_profiles", {})
         self.template = self.raw.get("prompt_assembly_template", {})
-        for d in DIMENSIONS:
+        for d in REQUIRED:
             if d not in self.params or not self.params[d]:
                 raise ValueError(f"parameter array missing or empty: {d}")
+        self.dims = [d for d in DIMENSIONS if self.params.get(d)]
         self.negative_pool = list(self.params.get("negative_constraints", []))
 
     # ---- size of the space -------------------------------------------------
     def total_combinations(self) -> int:
-        return math.prod(len(self.params[d]) for d in DIMENSIONS)
+        return math.prod(len(self.params[d]) for d in self.dims)
 
     def dimension_sizes(self) -> dict:
-        return {d: len(self.params[d]) for d in DIMENSIONS}
+        return {d: len(self.params[d]) for d in self.dims}
 
     # ---- deterministic addressing -------------------------------------------
     def from_index(self, index: int) -> Selection:
@@ -104,11 +134,11 @@ class PromptEngine:
         total = self.total_combinations()
         index %= total
         values = {}
-        for d in reversed(DIMENSIONS):
+        for d in reversed(self.dims):
             n = len(self.params[d])
             index, r = divmod(index, n)
             values[d] = self.params[d][r]
-        return Selection({d: values[d] for d in DIMENSIONS}, self.default_negatives())
+        return Selection({d: values[d] for d in self.dims}, self.default_negatives())
 
     def default_negatives(self, k: int = 5) -> list:
         base = ["blurry", "low_resolution", "watermark", "unwanted_text_artifacts", "jpeg_compression_noise"]
@@ -135,7 +165,7 @@ class PromptEngine:
         if domain:
             fixed["domain_and_use_case"] = domain
         values = {}
-        for d in DIMENSIONS:
+        for d in self.dims:
             if d in fixed and fixed[d] in self.params[d]:
                 values[d] = fixed[d]
             elif learner is not None:
@@ -147,14 +177,23 @@ class PromptEngine:
     # ---- text -------------------------------------------------------------------
     def to_prompt(self, sel: Selection, idea: str = "") -> tuple:
         """Return (positive, negative) strings."""
-        v = {k: humanize(x) if k != "aspect_ratio" else x for k, x in sel.values.items()}
+        raw = sel.values
+        v = {k: humanize(x) if k != "aspect_ratio" else x for k, x in raw.items() if k in REQUIRED}
+        if raw.get("color_palette") == "custom_generated" and "palette_hue" in raw:
+            v["color_palette"] = (f"{humanize(raw['palette_tone'])} {hue_name(raw['palette_hue'])} "
+                                  f"{humanize(raw['palette_harmony'])} colour scheme")
         fmt = self.template.get("format_string") or (
             "{domain_and_use_case}, {visual_style_and_medium}, {composition_and_framing}, "
             "{camera_and_optics}, {lighting_and_atmosphere}, {color_palette}, {texture_and_material}, "
             "set in {environment_and_background}, mood: {mood_and_tone}, aspect ratio {aspect_ratio}"
         )
         body = fmt.format(**v)
-        positive = f"{idea.strip()}, {body}" if idea.strip() else body
+        head = [idea.strip()] if idea.strip() else []
+        if raw.get("motif"):
+            head.append(humanize(raw["motif"]))
+        extras = [humanize(raw[k]) for k in ("era_finish", "detail_level", "contrast_level", "quality_boost")
+                  if raw.get(k)]
+        positive = ", ".join(head + [body] + extras)
         negative = ", ".join(humanize(n) for n in sel.negatives)
         return positive, negative
 

@@ -102,7 +102,7 @@ class Learner:
         return (1.0 + pos) / (2.0 + pos + neg)
 
     # ---- writing -------------------------------------------------------------
-    def reward(self, values: dict, reward: float, weight: float = 1.0) -> None:
+    def reward(self, values: dict, reward: float, weight: float = 1.0, skip=()) -> None:
         """Record one piece of feedback. reward in [0, 1]."""
         reward = min(1.0, max(0.0, reward))
         domain = values.get("domain_and_use_case")
@@ -110,7 +110,7 @@ class Learner:
         if domain:
             tables.append(self.state["ctx"].setdefault(domain, {}))
         for dim, value in values.items():
-            if dim in ("negative_constraints",) or not isinstance(value, str):
+            if dim in skip or dim in ("negative_constraints",) or not isinstance(value, str):
                 continue
             for t in tables:
                 cell = _cell(t, dim, value)

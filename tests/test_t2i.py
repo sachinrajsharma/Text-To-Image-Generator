@@ -104,5 +104,59 @@ class RenderTests(unittest.TestCase):
             self.assertEqual(img.size, (96, 64))
 
 
+class V2Tests(unittest.TestCase):
+    def setUp(self):
+        self.e = PromptEngine()
+
+    def test_space_exceeds_1e20_and_still_enumerable(self):
+        self.assertGreater(self.e.total_combinations(), 10**20)
+        self.assertEqual(self.e.from_index(10**20 + 5).values, self.e.from_index(10**20 + 5).values)
+        self.assertEqual(len(self.e.from_index(1).values), len(self.e.dims))
+
+    def test_old_parameter_file_without_v2_dims_still_works(self):
+        import json
+        with tempfile.TemporaryDirectory() as d:
+            raw = json.loads((Path("t2i/data/prompt_parameters.json")).read_text(encoding="utf-8"))
+            for k in ("palette_hue", "palette_harmony", "palette_tone", "detail_level", "contrast_level",
+                      "grain_level", "symmetry", "motif", "era_finish", "quality_boost"):
+                raw["parameters"].pop(k)
+            f = Path(d) / "old.json"
+            f.write_text(json.dumps(raw), encoding="utf-8")
+            old = PromptEngine(f)
+            self.assertEqual(old.total_combinations(), 8_640_000_000_000 * 21 // 20)
+            render(old.from_index(3).values, (64, 48), seed=1)
+
+    def test_generated_palette_changes_with_hue_and_renders(self):
+        from t2i.procedural import generated_palette
+        self.assertNotEqual(generated_palette(0, "triadic", "vivid"), generated_palette(180, "triadic", "vivid"))
+        v = dict(self.e.from_index(5).values, color_palette="custom_generated", palette_hue="hue_210",
+                 palette_harmony="triadic", palette_tone="deep")
+        pos, _ = self.e.to_prompt(self.e.from_index(5).__class__(v), "x")
+        self.assertIn("deep azure triadic colour scheme", pos)
+        render(v, (64, 48), seed=2)
+
+    def test_mirror_symmetry_is_symmetric(self):
+        v = dict(self.e.from_index(11).values, visual_style_and_medium="flat_vector_illustration", domain_and_use_case="abstract_geometric_wallpaper",
+                 symmetry="mirror_horizontal", grain_level="no_grain", lighting_and_atmosphere="soft_diffused_daylight")
+        img = render(v, (120, 60), seed=3)
+        from PIL import ImageChops, ImageOps
+        left = img.crop((0, 0, 60, 60))
+        right = ImageOps.mirror(img.crop((60, 0, 120, 60)))
+        diff = ImageChops.difference(left, right).getbbox()
+        self.assertIsNone(diff)
+
+    def test_feedback_skips_dims_that_did_not_affect_the_image(self):
+        from t2i.studio import skipped_dims
+        rec = {"backend": "procedural", "values": {"color_palette": "sepia_vintage_paper"}}
+        sk = skipped_dims(rec)
+        self.assertTrue({"motif", "era_finish", "quality_boost", "palette_hue"} <= sk)
+        self.assertNotIn("symmetry", sk)
+        rec = {"backend": "diffusion", "values": {"color_palette": "custom_generated"}}
+        sk = skipped_dims(rec)
+        self.assertIn("symmetry", sk)
+        self.assertNotIn("palette_hue", sk)
+        self.assertNotIn("motif", sk)
+
+
 if __name__ == "__main__":
     unittest.main()
