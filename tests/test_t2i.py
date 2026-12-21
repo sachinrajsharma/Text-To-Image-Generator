@@ -189,7 +189,7 @@ class ObjectTests(unittest.TestCase):
 
 
 class PhotoPackTests(unittest.TestCase):
-    def _make_pack(self, root, subject="mango", n=2):
+    def _make_pack(self, root, subject="durian", n=2):
         import json
         from PIL import Image
         root.mkdir(parents=True, exist_ok=True)
@@ -213,9 +213,9 @@ class PhotoPackTests(unittest.TestCase):
             home = Path(d) / "home"
             pack = self._make_pack(Path(d) / "pk")
             photopack.install_pack(pack, home)
-            self.assertEqual(photopack.summary(home).get("mango"), 2)
-            a = photopack.pick("two mangoes", 0, (64, 64), home)[1]["file"]
-            b = photopack.pick("two mangoes", 1, (64, 64), home)[1]["file"]
+            self.assertEqual(photopack.summary(home).get("durian"), 2)
+            a = photopack.pick("two durians", 0, (64, 64), home)[1]["file"]
+            b = photopack.pick("two durians", 1, (64, 64), home)[1]["file"]
             self.assertNotEqual(a, b)
 
     def test_find_subject_multiword_plural_and_synonyms(self):
