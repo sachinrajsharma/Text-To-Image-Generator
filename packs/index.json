@@ -1,0 +1,39 @@
+{
+  "packs": {
+    "objects": {
+      "file": "objects.zip",
+      "photos": 72,
+      "subjects": 15,
+      "bytes": 5132736,
+      "sha256": "229322defcbc0815466ab863870f8111e0bf9f528e37f6948db6bb5f4e2b2498"
+    },
+    "food": {
+      "file": "food.zip",
+      "photos": 114,
+      "subjects": 21,
+      "bytes": 9981855,
+      "sha256": "7ba3d17b9264ec07cdbe8b31236a1f45582fb24ce907d9f9fabf115986ea63a0"
+    },
+    "drinks": {
+      "file": "drinks.zip",
+      "photos": 36,
+      "subjects": 9,
+      "bytes": 2809747,
+      "sha256": "4f426560d7e0edf0f0686b5ad1e96a076b0930e3ea7d611ddd87e3d03572ff36"
+    },
+    "desserts": {
+      "file": "desserts.zip",
+      "photos": 88,
+      "subjects": 10,
+      "bytes": 7331498,
+      "sha256": "a1bbc72fd7595cc16c5151e9cd398db57d0e6ea728d0e68e42c02f6a274220f0"
+    },
+    "fruits": {
+      "file": "fruits.zip",
+      "photos": 90,
+      "subjects": 10,
+      "bytes": 7549402,
+      "sha256": "f11de9a9694f40cc84a241871263f2b781ec969e1732eeb73735acd720f0746e"
+    }
+  }
+}

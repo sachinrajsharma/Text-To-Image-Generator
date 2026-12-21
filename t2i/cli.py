@@ -53,6 +53,25 @@ def cmd_pack(st: Studio, args) -> None:
             raise SystemExit("usage: t2i pack install <folder-or-zip>")
         print("installed pack:", photopack.install_pack(args.source, st.home))
         return
+    if args.action == "get":
+        try:
+            packs = photopack.available()
+        except Exception as e:   # no network, wrong URL, ...
+            raise SystemExit(f"could not reach the pack list: {e}")
+        if not args.source:
+            print("packs you can download (t2i pack get <name>, or: t2i pack get all):")
+            for name, m in packs.items():
+                print(f"  {name:10s} {m['photos']:3d} photos, {m['subjects']:2d} subjects, {m['bytes'] / 1e6:4.1f} MB")
+            return
+        names = list(packs) if args.source == "all" else [args.source]
+        for name in names:
+            try:
+                print(f"downloading {name} ...", flush=True)
+                photopack.fetch_pack(name, st.home)
+                print(f"installed pack: {name}")
+            except Exception as e:
+                raise SystemExit(f"could not get {name!r}: {e}")
+        return
     index = photopack.summary(st.home)
     if not index:
         print("no photo packs installed. Make one with tools/make_photo_pack.py, then: t2i pack install <folder-or-zip>")
@@ -60,6 +79,7 @@ def cmd_pack(st: Studio, args) -> None:
     print("photo packs cover:")
     for subject, n in index.items():
         print(f"  {subject:12s} {n} photo{'s' if n != 1 else ''}")
+    print("more photos per subject: t2i pack get      (lists the free downloads)")
 
 
 def cmd_pick(st: Studio, args) -> None:
@@ -122,8 +142,8 @@ def main(argv=None) -> int:
     sp.add_argument("--model", default="sd-turbo", help="diffusion model: sd-turbo, sdxl-turbo, sd15 or a hub id")
     sp.add_argument("--steps", type=int)
     sp.set_defaults(fn=cmd_generate)
-    sp = sub.add_parser("pack", help="list or install photo packs")
-    sp.add_argument("action", choices=["list", "install"], nargs="?", default="list"); sp.add_argument("source", nargs="?")
+    sp = sub.add_parser("pack", help="list, install or download photo packs")
+    sp.add_argument("action", choices=["list", "install", "get"], nargs="?", default="list"); sp.add_argument("source", nargs="?")
     sp.set_defaults(fn=cmd_pack)
     sp = sub.add_parser("pick", help="tell it which image in a batch was best"); sp.add_argument("batch")
     sp.add_argument("winner", type=int); sp.set_defaults(fn=cmd_pick)

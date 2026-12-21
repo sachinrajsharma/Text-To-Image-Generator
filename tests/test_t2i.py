@@ -1,9 +1,11 @@
 import json
 import random
+import shutil
 import tempfile
 import unittest
 from pathlib import Path
 
+from t2i import photopack
 from t2i.engine import DIMENSIONS, PromptEngine
 from t2i.learning import Learner
 from t2i.procedural import render
@@ -261,6 +263,73 @@ class PhotoPackTests(unittest.TestCase):
             self.assertEqual(st.generate("bakery logo", n=1, out_dir=Path(d) / "o", seed=1)[0]["backend"], "procedural")
             with self.assertRaises(ValueError):
                 st.generate("a purple dragon", n=1, backend="photo", out_dir=Path(d) / "o")
+
+
+class PackDownloadTests(unittest.TestCase):
+    """`t2i pack get` against a local folder standing in for the repo's packs/ directory."""
+
+    def _repo(self, root: Path, subject="durian", n=3):
+        import hashlib, json, zipfile
+        from PIL import Image
+        src = root / "src"; src.mkdir()
+        photos = []
+        for i in range(n):
+            Image.new("RGB", (32, 32), (10 * i, 80, 120)).save(src / f"{subject}_{i + 1}.jpg")
+            photos.append({"subject": subject, "file": f"{subject}_{i + 1}.jpg", "seed": 1000 + i, "prompt": subject})
+        (src / "manifest.json").write_text(json.dumps({"name": "fruity", "size": 32, "photos": photos}))
+        web = root / "web"; web.mkdir()
+        with zipfile.ZipFile(web / "fruity.zip", "w") as z:
+            for f in src.iterdir():
+                z.write(f, f"fruity/{f.name}")
+        data = (web / "fruity.zip").read_bytes()
+        meta = {"file": "fruity.zip", "photos": n, "subjects": 1, "bytes": len(data), "sha256": hashlib.sha256(data).hexdigest()}
+        (web / "index.json").write_text(json.dumps({"packs": {"fruity": meta}}))
+        return web, meta
+
+    def test_get_installs_and_counts_photos(self):
+        with tempfile.TemporaryDirectory() as t:
+            web, _ = self._repo(Path(t))
+            home = Path(t) / "home"; home.mkdir()
+            self.assertIn("fruity", photopack.available(web.as_uri()))
+            self.assertEqual(photopack.fetch_pack("fruity", home, web.as_uri()), "fruity")
+            self.assertEqual(photopack.summary(home).get("durian"), 3)
+            self.assertFalse((home / "packs" / ".download").exists())
+
+    def test_bad_checksum_is_refused_and_nothing_installed(self):
+        with tempfile.TemporaryDirectory() as t:
+            web, meta = self._repo(Path(t))
+            meta["sha256"] = "0" * 64
+            (web / "index.json").write_text(json.dumps({"packs": {"fruity": meta}}))
+            home = Path(t) / "home"; home.mkdir()
+            with self.assertRaises(ValueError):
+                photopack.fetch_pack("fruity", home, web.as_uri())
+            self.assertFalse((home / "packs" / "fruity").exists())
+            self.assertFalse((home / "packs" / ".download").exists())
+
+    def test_unknown_pack_and_bad_scheme(self):
+        with tempfile.TemporaryDirectory() as t:
+            web, _ = self._repo(Path(t))
+            with self.assertRaises(ValueError):
+                photopack.fetch_pack("nope", Path(t), web.as_uri())
+            with self.assertRaises(ValueError):
+                photopack.available("ftp://example.com/packs/")
+
+    def test_same_photo_in_starter_and_download_counts_once(self):
+        with tempfile.TemporaryDirectory() as t:
+            root = Path(t)
+            a = root / "a"; a.mkdir()
+            from PIL import Image
+            for i in range(2):
+                Image.new("RGB", (8, 8)).save(a / f"durian_{i + 1}.jpg")
+            ph = [{"subject": "durian", "file": f"durian_{i + 1}.jpg", "seed": 1000 + i, "prompt": "durian"} for i in range(2)]
+            (a / "manifest.json").write_text(json.dumps({"name": "dup", "photos": ph}))
+            home = root / "home"; home.mkdir()
+            photopack.install_pack(a, home)
+            b = root / "b"; shutil.copytree(a, b)   # same seeds and prompts under another pack name
+            m = json.loads((b / "manifest.json").read_text()); m["name"] = "dup2"
+            (b / "manifest.json").write_text(json.dumps(m))
+            photopack.install_pack(b, home)
+            self.assertEqual(photopack.summary(home).get("durian"), 2)
 
 
 class DessertFruitMatchTests(unittest.TestCase):

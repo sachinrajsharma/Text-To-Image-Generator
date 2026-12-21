@@ -12,14 +12,21 @@ them with `t2i pack install <folder-or-zip>`.
 """
 from __future__ import annotations
 
+import hashlib
 import json
+import os
 import shutil
+import urllib.request
 import zipfile
 from pathlib import Path
+from urllib.parse import urlparse
 
 from PIL import Image
 
 BUNDLED = Path(__file__).parent / "data" / "photos"
+# the full photo packs live in the repo's packs/ folder and are fetched on request with `t2i pack get`
+DEFAULT_PACK_URL = "https://raw.githubusercontent.com/sachinrajsharma/Text-To-Image-Generator/main/packs/"
+MAX_PACK_BYTES = 100 * 1024 * 1024
 
 
 def pack_dirs(home: Path | None = None) -> list:
@@ -32,16 +39,26 @@ def pack_dirs(home: Path | None = None) -> list:
 
 
 def load_index(home: Path | None = None) -> dict:
-    """subject -> list of (pack_dir, photo entry), skipping entries whose file is missing."""
-    index: dict = {}
+    """subject -> list of (pack_dir, photo entry), skipping entries whose file is missing.
+
+    The same photo can sit in the small bundled starter set and in a downloaded pack; it is counted once and the
+    later (downloaded, full quality) copy wins.
+    """
+    seen: dict = {}
     for d in pack_dirs(home):
         try:
             man = json.loads((d / "manifest.json").read_text(encoding="utf-8"))
         except ValueError:
             continue
         for e in man.get("photos", []):
-            if (d / e.get("file", "")).is_file() and e.get("subject"):
-                index.setdefault(e["subject"].lower(), []).append((d, e))
+            if not ((d / e.get("file", "")).is_file() and e.get("subject")):
+                continue
+            subj = e["subject"].lower()
+            key = (subj, e["seed"], e.get("prompt")) if e.get("seed") is not None else (subj, d.name, e["file"])
+            seen[key] = (subj, d, e)
+    index: dict = {}
+    for subj, d, e in seen.values():
+        index.setdefault(subj, []).append((d, e))
     return index
 
 
@@ -142,3 +159,49 @@ def install_pack(src, home: Path) -> str:
 
 def summary(home: Path | None = None) -> dict:
     return {s: len(v) for s, v in sorted(load_index(home).items())}
+
+
+def _base_url(base: str | None) -> str:
+    url = base or os.environ.get("T2I_PACK_URL") or DEFAULT_PACK_URL
+    if urlparse(url).scheme not in ("https", "http", "file"):
+        raise ValueError(f"pack url must be http(s) or file: {url}")
+    return url if url.endswith("/") else url + "/"
+
+
+def available(base: str | None = None) -> dict:
+    """The packs that can be downloaded: name -> {file, photos, subjects, bytes, sha256}."""
+    url = _base_url(base)
+    with urllib.request.urlopen(url + "index.json", timeout=30) as r:
+        return json.loads(r.read().decode("utf-8-sig")).get("packs", {})
+
+
+def fetch_pack(name: str, home: Path, base: str | None = None) -> str:
+    """Download one pack from the repo, check its size and sha256, and install it. Returns the pack name."""
+    url = _base_url(base)
+    packs = available(url)
+    if name not in packs:
+        raise ValueError(f"no pack called {name!r}; available: {', '.join(sorted(packs)) or 'none'}")
+    meta = packs[name]
+    fname = Path(meta["file"]).name   # never trust a path from the index
+    if not 0 < int(meta["bytes"]) <= MAX_PACK_BYTES:
+        raise ValueError(f"pack {name!r} has an unreasonable size ({meta['bytes']} bytes)")
+    tmp = Path(home) / "packs" / ".download"
+    tmp.mkdir(parents=True, exist_ok=True)
+    zpath = tmp / fname
+    h, n = hashlib.sha256(), 0
+    try:
+        with urllib.request.urlopen(url + fname, timeout=60) as r, open(zpath, "wb") as f:
+            while True:
+                chunk = r.read(1 << 16)
+                if not chunk:
+                    break
+                n += len(chunk)
+                if n > MAX_PACK_BYTES:
+                    raise ValueError("download is larger than expected")
+                h.update(chunk)
+                f.write(chunk)
+        if n != int(meta["bytes"]) or h.hexdigest() != meta["sha256"]:
+            raise ValueError(f"download of {name!r} is damaged (size or checksum does not match the index)")
+        return install_pack(zpath, home)
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
