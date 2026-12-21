@@ -109,7 +109,7 @@ def _croissant_fields(X, Y):
     r = np.hypot(Xs, Yc)
     env = np.clip(np.cos(np.clip(phi / _CROI_MAX, -1, 1) * math.pi / 2), 0, 1) ** 0.75
     crest = np.abs(np.sin(phi * 4.6)) ** 0.45          # 0 in the creases between segments, 1 on a crest
-    return phi, r - 1.05, 0.7 + 0.3 * crest, env, crest
+    return phi, r - 1.05, 0.6 + 0.4 * crest, env, crest
 
 
 def _croissant(X, Y):
@@ -183,6 +183,12 @@ def detect_object(text: str) -> str | None:
     return None
 
 
+def _noise(nrng, H, W, div):
+    """Smooth value noise at 1/div resolution, 0..1."""
+    small = (nrng.random((max(2, H // div), max(2, W // div))) * 255).astype(np.uint8)
+    return np.array(Image.fromarray(small).resize((W, H), Image.BICUBIC), np.float32) / 255
+
+
 def _jitter(c, rng, amount=14):
     return np.array([min(255, max(0, v + rng.uniform(-amount, amount))) for v in c], np.float32)
 
@@ -232,8 +238,12 @@ def _colours(kind, rng, X, Y, noise, streak):
         c = pale * (1 - t) + gold * t
         flake = (0.5 + 0.5 * np.sin(phi * 46 + d * 14 + noise * 0.8))[..., None]      # fine laminated layers
         c = c * (0.9 + 0.16 * flake)
-        toast = np.clip(0.18 * noise + 0.5 * np.clip(1 - env, 0, 1) ** 1.4 + 0.25 * np.clip((Y + 0.1) / 0.9, 0, 1) * crest, 0, 1)[..., None]
-        return (c * (1 - 0.55 * toast) + brown * 0.55 * toast) * ones
+        top = np.clip((Y + 0.15) / 0.85, 0, 1)
+        toast = np.clip(0.2 * noise + 0.55 * np.clip(1 - env, 0, 1) ** 1.3 + 0.55 * top * crest ** 1.5 + 0.1, 0, 1)[..., None]
+        under = (np.clip(-Y / 0.5, 0, 1) * 0.6)[..., None]                  # paler, softer dough toward the underside
+        c = c * (1 - toast * 0.6) + brown * toast * 0.6
+        c = c * (1 - under) + pale * under
+        return c * ones
     if kind == "cupcake":
         wrap = _jitter(tuple(rng.choice([(212, 84, 118), (80, 150, 200), (235, 190, 60), (130, 190, 120)])), rng)
         pleat = (0.78 + 0.22 * (np.sin(X * 28) * 0.5 + 0.5))[..., None]
@@ -285,7 +295,12 @@ def render_object(kind: str, values: dict, size: tuple, seed: int = 0) -> Image.
     if bump:
         bn = np.array(Image.fromarray((nrng.random((H2 // 4, W2 // 4)) * 255).astype(np.uint8)).resize((W2, H2), Image.BICUBIC), np.float32) / 255
         Z = Z + bump * (bn - 0.5) * inside
-    for _ in range(2):   # light smoothing so the normals have no pixel stair-steps
+    if kind == "croissant":   # laminated layers, flaky chips and blistered crust, as relief
+        phi, d, _b, _e, _c = _croissant_fields(X, Y)
+        n3, n10 = _noise(nrng, H2, W2, 3), _noise(nrng, H2, W2, 10)
+        ridge = np.abs(np.sin(phi * 54 + d * 17 + n10 * 0.5))
+        Z = Z + inside * (0.009 * ridge + 0.008 * (n3 - 0.5) + 0.016 * (n10 - 0.5))
+    for _ in range(1 if kind == "croissant" else 2):   # light smoothing so the normals have no pixel stair-steps
         for ax in (0, 1):
             Z = (np.roll(Z, 1, ax) + Z + np.roll(Z, -1, ax)) / 3.0
     gy, gx = np.gradient(Z)
@@ -304,7 +319,7 @@ def render_object(kind: str, values: dict, size: tuple, seed: int = 0) -> Image.
     else:
         L = np.array([-lx, 0.65, 0.7])
     L = L / np.linalg.norm(L)
-    amb = 0.12 if any(k in lighting for k in ("low_key", "chiaroscuro")) else 0.32
+    amb = 0.12 if any(k in lighting for k in ("low_key", "chiaroscuro")) else (0.42 if kind == "croissant" else 0.32)
     diff = np.clip(nx * L[0] + ny * L[1] + nz * L[2], 0, 1)
     Hv = L + np.array([0, 0, 1.0])
     Hv = Hv / np.linalg.norm(Hv)
@@ -323,6 +338,11 @@ def render_object(kind: str, values: dict, size: tuple, seed: int = 0) -> Image.
         + rim[..., None] * rim_k * np.array([150, 150, 160]) * 0.35
     if "golden" in lighting or "candle" in lighting:
         col = col * np.array([1.06, 0.97, 0.84])
+    if kind == "croissant":
+        _, _, _, env, crest = _croissant_fields(X, Y)
+        col = col * (0.62 + 0.38 * crest ** 0.7)[..., None]                       # shade in the creases between segments
+        edge = np.clip(1 - nz, 0, 1) ** 1.5 * np.clip(diff + 0.35, 0, 1)
+        col = col + (edge * 0.55)[..., None] * np.array([255, 150, 60]) * inside[..., None]   # light through thin edges
     col = np.clip(col, 0, 255)
 
     # background: studio sweep from the palette
@@ -339,11 +359,28 @@ def render_object(kind: str, values: dict, size: tuple, seed: int = 0) -> Image.
 
     # contact shadow
     sh = Image.new("L", im.size, 0)
-    ImageDraw.Draw(sh).ellipse((cx - S * 0.95, floor_line - S * 0.07, cx + S * 1.1, floor_line + S * 0.2), fill=170)
-    sh = sh.filter(ImageFilter.GaussianBlur(S * 0.09))
+    if kind in EXACT_FLOOR and inside.any():   # shadow shaped like the object itself
+        rows = np.where(inside.any(1))[0]
+        r0, r1 = int(rows.min()), int(rows.max())
+        foot = Image.fromarray((inside[r0:r1 + 1] * 255).astype(np.uint8))
+        foot = foot.resize((W2, max(2, int((r1 - r0) * 0.22))), Image.BILINEAR)
+        sh.paste(foot.point(lambda v: int(v * 0.62)), (0, int(floor_line - foot.size[1] * 0.45)))
+        sh = sh.filter(ImageFilter.GaussianBlur(S * 0.05))
+    else:
+        ImageDraw.Draw(sh).ellipse((cx - S * 0.95, floor_line - S * 0.07, cx + S * 1.1, floor_line + S * 0.2), fill=170)
+        sh = sh.filter(ImageFilter.GaussianBlur(S * 0.09))
     black = Image.new("RGBA", im.size, (20, 14, 14, 0))
     black.putalpha(sh)
     im.alpha_composite(black)
+    if kind == "croissant":   # a few crumbs on the table
+        cd = ImageDraw.Draw(im)
+        for _ in range(46):
+            x = cx + rng.gauss(0, 0.75) * S
+            y = floor_line + rng.uniform(-0.04, 0.2) * S
+            r = rng.uniform(0.008, 0.03) * S
+            tone = rng.choice([(150, 90, 40), (196, 130, 60), (225, 175, 100), (120, 70, 30)])
+            cd.ellipse((x - r + 1, y - r * 0.6 + 2, x + r + 1, y + r * 0.6 + 2), fill=(30, 20, 16, 255))
+            cd.ellipse((x - r, y - r * 0.6, x + r, y + r * 0.6), fill=tone + (255,))
 
     mask = Image.fromarray((inside * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(0.9 * ss))
     obj = Image.fromarray(col.astype(np.uint8)).convert("RGBA")
