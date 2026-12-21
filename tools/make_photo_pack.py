@@ -69,8 +69,33 @@ DRINKS = {
     "red wine": "a glass of red wine beside a bottle",
     "lemonade": "a glass of iced lemonade with lemon slices and mint",
 }
-GROUPS = {"objects": list(SUBJECTS), "food": list(FOOD), "drinks": list(DRINKS)}
-SUBJECTS.update(FOOD); SUBJECTS.update(DRINKS)
+DESSERTS = {
+    "cheesecake": "a slice of creamy New York cheesecake with strawberry sauce",
+    "brownie": "a stack of fudgy chocolate brownies with a dusting of cocoa",
+    "tiramisu": "a square slice of tiramisu dusted with cocoa powder",
+    "macarons": "a row of colourful French macarons in pastel shades",
+    "waffles": "golden Belgian waffles with fresh berries and syrup",
+    "apple pie": "a golden lattice apple pie with a slice taken out",
+    "cinnamon roll": "a warm cinnamon roll with white icing",
+    "gulab jamun": "gulab jamun, round Indian sweets soaked in syrup, in a small bowl",
+    "jalebi": "a plate of orange crispy jalebi, Indian spiral sweets in syrup",
+    "kheer": "a bowl of creamy Indian rice pudding kheer with nuts and saffron",
+}
+FRUITS = {
+    "strawberry": "a handful of ripe red strawberries with green leaves",
+    "grapes": "a bunch of fresh purple grapes",
+    "watermelon": "a wedge of juicy red watermelon with seeds",
+    "mango": "a ripe golden mango, whole and sliced",
+    "pineapple": "a fresh whole pineapple with a cut slice",
+    "pomegranate": "a split pomegranate showing red seeds",
+    "cherries": "a pile of glossy red cherries with stems",
+    "kiwi": "kiwi fruit, whole and halved showing green flesh",
+    "papaya": "a halved ripe papaya with orange flesh and black seeds",
+    "blueberries": "a bowl of fresh blueberries",
+}
+GROUPS = {"objects": list(SUBJECTS), "food": list(FOOD), "drinks": list(DRINKS),
+          "desserts": list(DESSERTS), "fruits": list(FRUITS)}
+SUBJECTS.update(FOOD); SUBJECTS.update(DRINKS); SUBJECTS.update(DESSERTS); SUBJECTS.update(FRUITS)
 # each variant is a lighting / setting, so repeated requests do not look the same
 VARIANTS = [
     "on a light wooden table, soft natural window light, close-up",
@@ -90,7 +115,7 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--out", required=True)
     ap.add_argument("--name", default="photos")
-    ap.add_argument("--group", choices=["objects", "food", "drinks", "all"], help="a ready-made subject list")
+    ap.add_argument("--group", choices=["objects", "food", "drinks", "desserts", "fruits", "all"], help="a ready-made subject list")
     ap.add_argument("--phrase", help="prompt wording to use for a single subject, e.g. --subjects dosa --phrase \"a golden dosa\"")
     ap.add_argument("--subjects", help="comma list (default: all). Unknown names are used as the prompt text themselves.")
     ap.add_argument("--variants", type=int, default=4, help=f"photos per subject, max {len(VARIANTS)} distinct settings")

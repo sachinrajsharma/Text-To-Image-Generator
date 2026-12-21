@@ -47,23 +47,28 @@ def load_index(home: Path | None = None) -> dict:
 
 # everyday words that mean one of the photo subjects
 SYNONYMS = {
-    "fries": "french fries", "chips": "french fries", "hamburger": "burger", "cheeseburger": "burger", "doughnut": "donut",
+    "fries": "french fries", "hamburger": "burger", "cheeseburger": "burger", "doughnut": "donut",
     "latte": "coffee", "cappuccino": "coffee", "espresso": "coffee", "chai": "masala chai", "tea": "masala chai",
     "juice": "orange juice", "wine": "red wine", "shake": "milkshake", "gelato": "ice cream", "icecream": "ice cream",
     "cake": "chocolate cake", "noodles": "ramen", "taco": "tacos", "cookie": "cookies", "pancake": "pancakes",
+    "pie": "apple pie", "waffle": "waffles", "macaron": "macarons", "macaroon": "macarons", "cinnamon bun": "cinnamon roll",
+    "jamun": "gulab jamun", "rice pudding": "kheer", "pudding": "kheer", "melon": "watermelon", "berries": "blueberries",
 }
 
 
 def _forms(w: str):
-    """The word itself, a simple singular, a simple plural, and any synonym."""
-    yield w
-    yield SYNONYMS.get(w, w)
+    """The word, simple singular and plural forms of it, and the synonym of each."""
+    base = [w]
+    if w.endswith("ies"):
+        base.append(w[:-3] + "y")
+    if w.endswith("y"):
+        base.append(w[:-1] + "ies")
     if w.endswith("es"):
-        yield w[:-2]
-    if w.endswith("s"):
-        yield w[:-1]
-    else:
-        yield w + "s"
+        base.append(w[:-2])
+    base.append(w[:-1] if w.endswith("s") else w + "s")
+    for b in base:
+        yield b
+        yield SYNONYMS.get(b, b)
 
 
 def find_subject(text: str, subjects) -> str | None:

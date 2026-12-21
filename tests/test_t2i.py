@@ -263,5 +263,19 @@ class PhotoPackTests(unittest.TestCase):
                 st.generate("a purple dragon", n=1, backend="photo", out_dir=Path(d) / "o")
 
 
+class DessertFruitMatchTests(unittest.TestCase):
+    def test_new_names_resolve(self):
+        from t2i.photopack import find_subject
+        subs = ["apple", "apple pie", "strawberry", "blueberries", "cherries", "gulab jamun", "macarons",
+                "waffles", "cinnamon roll", "watermelon", "mango", "kiwi", "cheesecake"]
+        cases = {"a slice of apple pie": "apple pie", "a red apple": "apple", "fresh strawberries": "strawberry",
+                 "ripe cherry": "cherries", "blueberry": "blueberries", "some jamuns": "gulab jamun",
+                 "french macaroons": "macarons", "belgian waffle": "waffles", "cinnamon rolls": "cinnamon roll",
+                 "a watermelon slice": "watermelon", "mangoes": "mango", "kiwis": "kiwi"}
+        for text, want in cases.items():
+            self.assertEqual(find_subject(text, subs), want, text)
+
+
+
 if __name__ == "__main__":
     unittest.main()
