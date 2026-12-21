@@ -70,6 +70,12 @@ SYNONYMS = {
     "cake": "chocolate cake", "noodles": "ramen", "taco": "tacos", "cookie": "cookies", "pancake": "pancakes",
     "pie": "apple pie", "waffle": "waffles", "macaron": "macarons", "macaroon": "macarons", "cinnamon bun": "cinnamon roll",
     "jamun": "gulab jamun", "rice pudding": "kheer", "pudding": "kheer", "melon": "watermelon", "berries": "blueberries",
+    "murgh makhani": "butter chicken", "saag paneer": "palak paneer", "palak": "palak paneer", "tikka": "paneer tikka",
+    "chicken tikka": "tandoori chicken", "tandoori": "tandoori chicken", "chole": "chole bhature",
+    "bhatura": "chole bhature", "bhature": "chole bhature", "idly": "idli", "dal": "dal makhani",
+    "rajma": "rajma chawal", "paratha": "aloo paratha", "golgappa": "pani puri", "puchka": "pani puri",
+    "gol gappa": "pani puri", "panipuri": "pani puri", "halwa": "gajar halwa", "pakoda": "pakora",
+    "bhajia": "pakora", "ras malai": "rasmalai",
 }
 
 

@@ -93,9 +93,32 @@ FRUITS = {
     "papaya": "a halved ripe papaya with orange flesh and black seeds",
     "blueberries": "a bowl of fresh blueberries",
 }
+INDIAN = {
+    "butter chicken": "a bowl of creamy orange butter chicken curry with a swirl of cream, served with naan",
+    "paneer tikka": "grilled paneer tikka cubes on skewers with onions and peppers, green chutney on the side",
+    "palak paneer": "a bowl of green palak paneer, spinach curry with cubes of paneer cheese",
+    "chole bhature": "chole bhature, a plate of chickpea curry with two puffed fried bhatura breads and sliced onion",
+    "idli": "four soft white steamed idli rice cakes with sambar and coconut chutney in steel bowls on a banana leaf",
+    "vada pav": "vada pav, an Indian street food burger with a fried potato patty in a soft bun with red and green chutney",
+    "pav bhaji": "pav bhaji, a plate of spiced mashed vegetable curry with butter on top and buttered bread rolls",
+    "naan": "freshly baked garlic naan bread with butter and coriander, in a basket",
+    "dal makhani": "a bowl of creamy dark dal makhani lentil curry with a swirl of cream and butter",
+    "rajma chawal": "rajma chawal, a plate of red kidney bean curry with steamed white rice",
+    "aloo paratha": "a golden aloo paratha flatbread with a pat of butter, with yogurt and pickle",
+    "pani puri": "pani puri, crisp hollow puris filled with spiced water, served on a plate",
+    "dhokla": "soft yellow square dhokla, steamed Gujarati snack, with green chutney and mustard seeds",
+    "tandoori chicken": "red tandoori chicken legs with char marks, lemon wedges and sliced onion",
+    "rasmalai": "rasmalai, soft cheese discs in creamy saffron milk topped with pistachios",
+    "kulfi": "a stick of creamy kulfi Indian ice cream with pistachios",
+    "gajar halwa": "a bowl of orange gajar halwa, Indian carrot pudding, with nuts",
+    "thali": "an Indian thali, a round steel plate with small bowls of curries, dal, rice, roti and salad",
+    "pakora": "golden crispy vegetable pakora fritters with mint chutney",
+    "lassi": "a tall glass of creamy mango lassi with a pinch of saffron",
+}
 GROUPS = {"objects": list(SUBJECTS), "food": list(FOOD), "drinks": list(DRINKS),
-          "desserts": list(DESSERTS), "fruits": list(FRUITS)}
+          "desserts": list(DESSERTS), "fruits": list(FRUITS), "indian": list(INDIAN)}
 SUBJECTS.update(FOOD); SUBJECTS.update(DRINKS); SUBJECTS.update(DESSERTS); SUBJECTS.update(FRUITS)
+SUBJECTS.update(INDIAN)
 # each variant is a lighting / setting, so repeated requests do not look the same
 VARIANTS = [
     "on a light wooden table, soft natural window light, close-up",
@@ -115,7 +138,7 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--out", required=True)
     ap.add_argument("--name", default="photos")
-    ap.add_argument("--group", choices=["objects", "food", "drinks", "desserts", "fruits", "all"], help="a ready-made subject list")
+    ap.add_argument("--group", choices=["objects", "food", "drinks", "desserts", "fruits", "indian", "all"], help="a ready-made subject list")
     ap.add_argument("--phrase", help="prompt wording to use for a single subject, e.g. --subjects dosa --phrase \"a golden dosa\"")
     ap.add_argument("--subjects", help="comma list (default: all). Unknown names are used as the prompt text themselves.")
     ap.add_argument("--variants", type=int, default=4, help=f"photos per subject, max {len(VARIANTS)} distinct settings")

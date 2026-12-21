@@ -344,6 +344,26 @@ class DessertFruitMatchTests(unittest.TestCase):
         for text, want in cases.items():
             self.assertEqual(find_subject(text, subs), want, text)
 
+class IndianMatchTests(unittest.TestCase):
+    def test_indian_names_resolve(self):
+        from t2i.photopack import find_subject
+        subs = ["butter chicken", "paneer tikka", "palak paneer", "chole bhature", "idli", "naan", "dal makhani",
+                "rajma chawal", "aloo paratha", "pani puri", "tandoori chicken", "gajar halwa", "pakora", "thali",
+                "chocolate cake", "biryani"]
+        cases = {"a bowl of butter chicken": "butter chicken", "saag paneer": "palak paneer",
+                 "chole and bhatura": "chole bhature", "idly sambar": "idli", "garlic naan": "naan",
+                 "dal tadka": "dal makhani", "rajma": "rajma chawal", "an aloo paratha": "aloo paratha",
+                 "golgappa": "pani puri", "tandoori chicken legs": "tandoori chicken",
+                 "pakoda": "pakora", "carrot halwa": "gajar halwa", "a veg thali": "thali"}
+        for text, want in cases.items():
+            self.assertEqual(find_subject(text, subs), want, text)
+
+    def test_generator_has_indian_group(self):
+        import sys
+        sys.path.insert(0, "tools")
+        import make_photo_pack as m
+        self.assertEqual(len(m.GROUPS["indian"]), 20)
+        self.assertTrue(all(k in m.SUBJECTS for k in m.GROUPS["indian"]))
 
 
 if __name__ == "__main__":
