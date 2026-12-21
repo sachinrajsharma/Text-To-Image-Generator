@@ -46,6 +46,22 @@ def cmd_generate(st: Studio, args) -> None:
     print(f"  t2i rate {batch}-1 <1-5>                       # rate a single image")
 
 
+def cmd_pack(st: Studio, args) -> None:
+    from . import photopack
+    if args.action == "install":
+        if not args.source:
+            raise SystemExit("usage: t2i pack install <folder-or-zip>")
+        print("installed pack:", photopack.install_pack(args.source, st.home))
+        return
+    index = photopack.summary(st.home)
+    if not index:
+        print("no photo packs installed. Make one with tools/make_photo_pack.py, then: t2i pack install <folder-or-zip>")
+        return
+    print("photo packs cover:")
+    for subject, n in index.items():
+        print(f"  {subject:12s} {n} photo{'s' if n != 1 else ''}")
+
+
 def cmd_pick(st: Studio, args) -> None:
     n = st.pick(args.batch, args.winner)
     print(f"learned from {n} images. Next generations will lean toward batch {args.batch} image {args.winner}.")
@@ -99,12 +115,16 @@ def main(argv=None) -> int:
 
     sp = sub.add_parser("prompt", help="print assembled prompts only"); common(sp); sp.set_defaults(fn=cmd_prompt)
     sp = sub.add_parser("generate", help="make images"); common(sp)
-    sp.add_argument("--backend", choices=["procedural", "diffusion"], default="procedural")
+    sp.add_argument("--backend", choices=["auto", "photo", "procedural", "diffusion"], default="auto",
+                    help="auto = a stored photo if a pack covers the subject, else the procedural renderer")
     sp.add_argument("--profile", default="cpu_ultra_light")
     sp.add_argument("--out", default="output")
     sp.add_argument("--model", default="sd-turbo", help="diffusion model: sd-turbo, sdxl-turbo, sd15 or a hub id")
     sp.add_argument("--steps", type=int)
     sp.set_defaults(fn=cmd_generate)
+    sp = sub.add_parser("pack", help="list or install photo packs")
+    sp.add_argument("action", choices=["list", "install"], nargs="?", default="list"); sp.add_argument("source", nargs="?")
+    sp.set_defaults(fn=cmd_pack)
     sp = sub.add_parser("pick", help="tell it which image in a batch was best"); sp.add_argument("batch")
     sp.add_argument("winner", type=int); sp.set_defaults(fn=cmd_pick)
     sp = sub.add_parser("rate", help="rate one image 1-5"); sp.add_argument("id")

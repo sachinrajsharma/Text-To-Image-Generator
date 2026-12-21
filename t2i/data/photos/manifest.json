@@ -1,0 +1,14 @@
+{
+  "name": "starter",
+  "size": 512,
+  "photos": [
+    {
+      "subject": "croissant",
+      "file": "croissant_1.jpg",
+      "prompt": "a fresh croissant on a wooden table",
+      "model": "sd-turbo",
+      "steps": 1,
+      "seed": 3
+    }
+  ]
+}

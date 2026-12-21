@@ -27,6 +27,9 @@ LOSER_REWARD = 0.3     # non-picked candidates are a weak negative, not a hard o
 
 def skipped_dims(rec: dict) -> set:
     """Dimensions that did not influence this image, so feedback must not teach about them."""
+    if rec.get("backend") == "photo":   # a stored photo: only the subject and the crop shape mattered
+        from .engine import DIMENSIONS
+        return set(DIMENSIONS) - {"domain_and_use_case", "aspect_ratio"}
     skip = set(TEXT_ONLY) if rec.get("backend") == "procedural" else set(RENDER_ONLY)
     if rec.get("object"):
         skip |= OBJECT_IGNORED
@@ -82,7 +85,7 @@ class Studio:
             out.append((sel, base_seed + k))
         return out
 
-    def generate(self, idea: str, n: int = 4, backend: str = "procedural", profile: str = "cpu_ultra_light",
+    def generate(self, idea: str, n: int = 4, backend: str = "auto", profile: str = "cpu_ultra_light",
                  out_dir: str | Path = "output", seed: int | None = None, domain: str | None = None,
                  fixed: dict | None = None, model: str = "sd-turbo", steps: int | None = None) -> list:
         out_dir = Path(out_dir)
@@ -94,7 +97,18 @@ class Studio:
             size = self.engine.size_for(profile, sel.values["aspect_ratio"])
             t0 = time.time()
             obj = None
-            if backend == "procedural":
+            photo = None
+            if backend in ("auto", "photo"):
+                from . import photopack
+                hit = photopack.pick(idea, s, size, self.home)
+                if hit:
+                    img, photo = hit
+                elif backend == "photo":
+                    raise ValueError(f"no photo in any installed pack matches {idea!r}; see `t2i pack list`")
+            if photo:
+                backend_used = "photo"
+            elif backend in ("auto", "procedural"):
+                backend_used = "procedural"
                 obj = detect_object(idea)
                 if obj:   # a nameable subject: draw it in 3D, styled by the same parameters
                     from .objects import render_object
@@ -103,6 +117,7 @@ class Studio:
                     from .procedural import render
                     img = render(sel.values, size, seed=s)
             elif backend == "diffusion":
+                backend_used = "diffusion"
                 from .diffusion import generate as dgen
                 img = dgen(positive, negative, size, s, model=model, steps=steps)
             else:
@@ -112,7 +127,7 @@ class Studio:
             img.save(path, optimize=True)
             rec = {"type": "image", "id": image_id, "batch": batch, "time": int(time.time()),
                    "idea": idea, "values": sel.values, "negatives": sel.negatives, "seed": s,
-                   "backend": backend, "object": obj, "profile": profile, "path": str(path),
+                   "backend": backend_used, "object": obj, "photo": photo, "profile": profile, "path": str(path),
                    "prompt": positive, "negative_prompt": negative, "seconds": round(time.time() - t0, 2)}
             self._append(rec)
             results.append(rec)

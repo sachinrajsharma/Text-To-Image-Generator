@@ -188,5 +188,57 @@ class ObjectTests(unittest.TestCase):
             self.assertNotIn("lighting_and_atmosphere", skipped_dims(rec))
 
 
+class PhotoPackTests(unittest.TestCase):
+    def _make_pack(self, root, subject="mango", n=2):
+        import json
+        from PIL import Image
+        root.mkdir(parents=True, exist_ok=True)
+        photos = []
+        for i in range(n):
+            Image.new("RGB", (64, 48), (200, 120 + i * 40, 30)).save(root / f"{subject}_{i}.jpg")
+            photos.append({"subject": subject, "file": f"{subject}_{i}.jpg"})
+        (root / "manifest.json").write_text(json.dumps({"name": "t", "photos": photos}))
+        return root
+
+    def test_bundled_croissant_photo_and_fallback(self):
+        from t2i import photopack
+        hit = photopack.pick("a fresh croissant", 1, (320, 200))
+        self.assertIsNotNone(hit)
+        self.assertEqual(hit[0].size, (320, 200))
+        self.assertIsNone(photopack.pick("bakery logo", 1, (320, 200)))
+
+    def test_install_and_variants_by_seed(self):
+        from t2i import photopack
+        with tempfile.TemporaryDirectory() as d:
+            home = Path(d) / "home"
+            pack = self._make_pack(Path(d) / "pk")
+            photopack.install_pack(pack, home)
+            self.assertEqual(photopack.summary(home).get("mango"), 2)
+            a = photopack.pick("two mangoes", 0, (64, 64), home)[1]["file"]
+            b = photopack.pick("two mangoes", 1, (64, 64), home)[1]["file"]
+            self.assertNotEqual(a, b)
+
+    def test_install_zip_rejects_unsafe_paths(self):
+        import zipfile
+        from t2i import photopack
+        with tempfile.TemporaryDirectory() as d:
+            z = Path(d) / "bad.zip"
+            with zipfile.ZipFile(z, "w") as zf:
+                zf.writestr("../evil.txt", "x")
+            with self.assertRaises(ValueError):
+                photopack.install_pack(z, Path(d) / "home")
+
+    def test_studio_auto_uses_photo_and_ignores_style_feedback(self):
+        from t2i.studio import skipped_dims
+        with tempfile.TemporaryDirectory() as d:
+            st = Studio(Path(d) / "h")
+            rec = st.generate("a fresh croissant", n=1, out_dir=Path(d) / "o", seed=1)[0]
+            self.assertEqual(rec["backend"], "photo")
+            self.assertNotIn("lighting_and_atmosphere", set(PromptEngine().dims) - skipped_dims(rec))
+            self.assertEqual(st.generate("a red apple", n=1, out_dir=Path(d) / "o", seed=1)[0]["backend"], "procedural")
+            with self.assertRaises(ValueError):
+                st.generate("a red apple", n=1, backend="photo", out_dir=Path(d) / "o")
+
+
 if __name__ == "__main__":
     unittest.main()

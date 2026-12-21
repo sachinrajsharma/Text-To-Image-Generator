@@ -86,6 +86,29 @@ Open a pull request adding it under `community/`. Maintainers fold reviewed file
 `t2i/data/community_prior.json` (`t2i merge` caps each file's influence so no single contributor can dominate),
 and every new install starts from that shared prior. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
+## Photo packs: real photos in milliseconds
+
+A diffusion model makes real photographs, but it is far too slow on an old CPU (36 minutes per image on a 2011 i7).
+So the heavy work is done **once, on a fast machine**, and the results ship as small JPEGs in a *photo pack*.
+When your idea names a subject a pack covers, you get a real photo in about 0.1 s with no torch and no download.
+Anything a pack does not cover falls back to the procedural renderer, so a pack only ever adds quality.
+
+```powershell
+t2i pack list                              # what is installed (a starter pack with one croissant ships in the repo)
+t2i generate "a fresh croissant" -n 2      # --backend auto (default) uses a photo when one matches
+t2i generate "a croissant" --backend procedural   # force the 3D renderer instead
+t2i pack install photos.zip                # add a pack someone made (a folder works too)
+```
+
+**Making a pack** (once): open `notebooks/make_photo_pack.ipynb` in free Google Colab with a T4 GPU, or run
+`python tools/make_photo_pack.py --out my_pack --variants 4` yourself. It makes 4 lit-and-staged photos for each of the 15
+built-in subjects with SD-Turbo (about 5 to 10 minutes on a T4, not measured by me) and you can add any subjects with
+`--subjects "red rose,chocolate cake"`. A pack is just `manifest.json` plus JPEGs, around 50 KB each.
+
+Honest status: the repo ships **one** real photo (a 1-step SD-Turbo croissant). The other subjects need a pack to be
+generated on a faster machine and added. Photos are stored at 512 px, so larger sizes are upscaled and look softer.
+Feedback on a photo result only teaches the subject and aspect ratio, because style settings did not affect it.
+
 ## Named objects in about a second
 
 If your idea contains a known object (`apple, pear, orange, lemon, tomato, egg, ball, bottle, vase, mug, banana, croissant, cupcake, bowl, book`),
