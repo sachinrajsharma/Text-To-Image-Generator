@@ -49,7 +49,7 @@ FOOD = {
     "tacos": "three loaded street tacos with fresh toppings",
     "ramen": "a steaming bowl of ramen with egg and noodles",
     "biryani": "a plate of fragrant chicken biryani with saffron rice and raita",
-    "dosa": "a crispy masala dosa with coconut chutney and sambar",
+    "dosa": "a long thin golden crispy dosa, a South Indian rice crepe, folded on a banana leaf with coconut chutney and sambar in small steel bowls",
     "samosa": "crispy golden samosas with green chutney",
     "pancakes": "a stack of fluffy pancakes with maple syrup and berries",
     "donut": "a glazed donut with sprinkles",
@@ -91,6 +91,7 @@ def main() -> int:
     ap.add_argument("--out", required=True)
     ap.add_argument("--name", default="photos")
     ap.add_argument("--group", choices=["objects", "food", "drinks", "all"], help="a ready-made subject list")
+    ap.add_argument("--phrase", help="prompt wording to use for a single subject, e.g. --subjects dosa --phrase \"a golden dosa\"")
     ap.add_argument("--subjects", help="comma list (default: all). Unknown names are used as the prompt text themselves.")
     ap.add_argument("--variants", type=int, default=4, help=f"photos per subject, max {len(VARIANTS)} distinct settings")
     ap.add_argument("--model", default="sd-turbo", choices=sorted(MODELS))
@@ -124,7 +125,7 @@ def main() -> int:
         subjects = list(SUBJECTS) if a.group == "all" else GROUPS["objects"]
 
     for subj in subjects:
-        phrase = SUBJECTS.get(subj, subj)
+        phrase = a.phrase if (a.phrase and len(subjects) == 1) else SUBJECTS.get(subj, subj)
         for i in range(a.variants):
             fname = f"{subj.replace(' ', '_')}_{i + 1}.jpg"
             if fname in done and (out / fname).exists():
