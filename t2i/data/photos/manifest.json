@@ -1,7 +1,807 @@
 {
-  "name": "starter",
+  "name": "full",
   "size": 512,
   "photos": [
+    {
+      "subject": "cheesecake",
+      "file": "cheesecake_1.jpg",
+      "prompt": "a slice of creamy New York cheesecake with strawberry sauce, on a light wooden table, soft natural window light, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
+      "model": "sd-turbo",
+      "steps": 4,
+      "seed": 1000
+    },
+    {
+      "subject": "cheesecake",
+      "file": "cheesecake_2.jpg",
+      "prompt": "a slice of creamy New York cheesecake with strawberry sauce, on a dark rustic wooden table, moody side lighting, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
+      "model": "sd-turbo",
+      "steps": 4,
+      "seed": 1037
+    },
+    {
+      "subject": "brownie",
+      "file": "brownie_1.jpg",
+      "prompt": "a stack of fudgy chocolate brownies with a dusting of cocoa, on a light wooden table, soft natural window light, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
+      "model": "sd-turbo",
+      "steps": 4,
+      "seed": 1000
+    },
+    {
+      "subject": "brownie",
+      "file": "brownie_2.jpg",
+      "prompt": "a stack of fudgy chocolate brownies with a dusting of cocoa, on a dark rustic wooden table, moody side lighting, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
+      "model": "sd-turbo",
+      "steps": 4,
+      "seed": 1037
+    },
+    {
+      "subject": "tiramisu",
+      "file": "tiramisu_1.jpg",
+      "prompt": "a square slice of tiramisu dusted with cocoa powder, on a light wooden table, soft natural window light, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
+      "model": "sd-turbo",
+      "steps": 4,
+      "seed": 1000
+    },
+    {
+      "subject": "tiramisu",
+      "file": "tiramisu_2.jpg",
+      "prompt": "a square slice of tiramisu dusted with cocoa powder, on a dark rustic wooden table, moody side lighting, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
+      "model": "sd-turbo",
+      "steps": 4,
+      "seed": 1037
+    },
+    {
+      "subject": "macarons",
+      "file": "macarons_1.jpg",
+      "prompt": "a row of colourful French macarons in pastel shades, on a light wooden table, soft natural window light, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
+      "model": "sd-turbo",
+      "steps": 4,
+      "seed": 1000
+    },
+    {
+      "subject": "macarons",
+      "file": "macarons_2.jpg",
+      "prompt": "a row of colourful French macarons in pastel shades, on a dark rustic wooden table, moody side lighting, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
+      "model": "sd-turbo",
+      "steps": 4,
+      "seed": 1037
+    },
+    {
+      "subject": "waffles",
+      "file": "waffles_1.jpg",
+      "prompt": "golden Belgian waffles with fresh berries and syrup, on a light wooden table, soft natural window light, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
+      "model": "sd-turbo",
+      "steps": 4,
+      "seed": 1000
+    },
+    {
+      "subject": "waffles",
+      "file": "waffles_2.jpg",
+      "prompt": "golden Belgian waffles with fresh berries and syrup, on a dark rustic wooden table, moody side lighting, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
+      "model": "sd-turbo",
+      "steps": 4,
+      "seed": 1037
+    },
+    {
+      "subject": "apple pie",
+      "file": "apple_pie_2.jpg",
+      "prompt": "a golden lattice apple pie with a slice taken out, on a dark rustic wooden table, moody side lighting, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
+      "model": "sd-turbo",
+      "steps": 4,
+      "seed": 1037
+    },
+    {
+      "subject": "apple pie",
+      "file": "apple_pie_3.jpg",
+      "prompt": "a golden lattice apple pie with a slice taken out, on a clean white seamless backdrop, soft studio light, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
+      "model": "sd-turbo",
+      "steps": 4,
+      "seed": 1074
+    },
+    {
+      "subject": "cinnamon roll",
+      "file": "cinnamon_roll_2.jpg",
+      "prompt": "a warm cinnamon roll with white icing, on a dark rustic wooden table, moody side lighting, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
+      "model": "sd-turbo",
+      "steps": 4,
+      "seed": 1037
+    },
+    {
+      "subject": "cinnamon roll",
+      "file": "cinnamon_roll_3.jpg",
+      "prompt": "a warm cinnamon roll with white icing, on a clean white seamless backdrop, soft studio light, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
+      "model": "sd-turbo",
+      "steps": 4,
+      "seed": 1074
+    },
+    {
+      "subject": "gulab jamun",
+      "file": "gulab_jamun_1.jpg",
+      "prompt": "gulab jamun, round Indian sweets soaked in syrup, in a small bowl, on a light wooden table, soft natural window light, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
+      "model": "sd-turbo",
+      "steps": 4,
+      "seed": 1000
+    },
+    {
+      "subject": "gulab jamun",
+      "file": "gulab_jamun_2.jpg",
+      "prompt": "gulab jamun, round Indian sweets soaked in syrup, in a small bowl, on a dark rustic wooden table, moody side lighting, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
+      "model": "sd-turbo",
+      "steps": 4,
+      "seed": 1037
+    },
+    {
+      "subject": "jalebi",
+      "file": "jalebi_2.jpg",
+      "prompt": "a plate of orange crispy jalebi, Indian spiral sweets in syrup, on a dark rustic wooden table, moody side lighting, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
+      "model": "sd-turbo",
+      "steps": 4,
+      "seed": 1037
+    },
+    {
+      "subject": "jalebi",
+      "file": "jalebi_5.jpg",
+      "prompt": "a plate of orange crispy jalebi, Indian spiral sweets in syrup, top-down flat lay on a pastel coloured background, bright even light, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
+      "model": "sd-turbo",
+      "steps": 4,
+      "seed": 1148
+    },
+    {
+      "subject": "kheer",
+      "file": "kheer_1.jpg",
+      "prompt": "a bowl of creamy Indian rice pudding kheer with nuts and saffron, on a light wooden table, soft natural window light, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
+      "model": "sd-turbo",
+      "steps": 4,
+      "seed": 1000
+    },
+    {
+      "subject": "kheer",
+      "file": "kheer_2.jpg",
+      "prompt": "a bowl of creamy Indian rice pudding kheer with nuts and saffron, on a dark rustic wooden table, moody side lighting, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
+      "model": "sd-turbo",
+      "steps": 4,
+      "seed": 1037
+    },
+    {
+      "subject": "coffee",
+      "file": "coffee_1.jpg",
+      "prompt": "a cup of cappuccino with latte art and steam, on a light wooden table, soft natural window light, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
+      "model": "sd-turbo",
+      "steps": 4,
+      "seed": 1000
+    },
+    {
+      "subject": "coffee",
+      "file": "coffee_2.jpg",
+      "prompt": "a cup of cappuccino with latte art and steam, on a dark rustic wooden table, moody side lighting, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
+      "model": "sd-turbo",
+      "steps": 4,
+      "seed": 1037
+    },
+    {
+      "subject": "masala chai",
+      "file": "masala_chai_1.jpg",
+      "prompt": "a glass cup of hot masala chai with spices, on a light wooden table, soft natural window light, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
+      "model": "sd-turbo",
+      "steps": 4,
+      "seed": 1000
+    },
+    {
+      "subject": "masala chai",
+      "file": "masala_chai_2.jpg",
+      "prompt": "a glass cup of hot masala chai with spices, on a dark rustic wooden table, moody side lighting, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
+      "model": "sd-turbo",
+      "steps": 4,
+      "seed": 1037
+    },
+    {
+      "subject": "orange juice",
+      "file": "orange_juice_1.jpg",
+      "prompt": "a tall glass of fresh orange juice with ice, on a light wooden table, soft natural window light, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
+      "model": "sd-turbo",
+      "steps": 4,
+      "seed": 1000
+    },
+    {
+      "subject": "orange juice",
+      "file": "orange_juice_2.jpg",
+      "prompt": "a tall glass of fresh orange juice with ice, on a dark rustic wooden table, moody side lighting, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
+      "model": "sd-turbo",
+      "steps": 4,
+      "seed": 1037
+    },
+    {
+      "subject": "smoothie",
+      "file": "smoothie_1.jpg",
+      "prompt": "a thick berry smoothie in a glass with a straw, on a light wooden table, soft natural window light, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
+      "model": "sd-turbo",
+      "steps": 4,
+      "seed": 1000
+    },
+    {
+      "subject": "smoothie",
+      "file": "smoothie_2.jpg",
+      "prompt": "a thick berry smoothie in a glass with a straw, on a dark rustic wooden table, moody side lighting, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
+      "model": "sd-turbo",
+      "steps": 4,
+      "seed": 1037
+    },
+    {
+      "subject": "milkshake",
+      "file": "milkshake_1.jpg",
+      "prompt": "a chocolate milkshake with whipped cream and a cherry, on a light wooden table, soft natural window light, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
+      "model": "sd-turbo",
+      "steps": 4,
+      "seed": 1000
+    },
+    {
+      "subject": "milkshake",
+      "file": "milkshake_2.jpg",
+      "prompt": "a chocolate milkshake with whipped cream and a cherry, on a dark rustic wooden table, moody side lighting, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
+      "model": "sd-turbo",
+      "steps": 4,
+      "seed": 1037
+    },
+    {
+      "subject": "cocktail",
+      "file": "cocktail_1.jpg",
+      "prompt": "a colourful cocktail in a glass with ice and a garnish, on a light wooden table, soft natural window light, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
+      "model": "sd-turbo",
+      "steps": 4,
+      "seed": 1000
+    },
+    {
+      "subject": "cocktail",
+      "file": "cocktail_2.jpg",
+      "prompt": "a colourful cocktail in a glass with ice and a garnish, on a dark rustic wooden table, moody side lighting, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
+      "model": "sd-turbo",
+      "steps": 4,
+      "seed": 1037
+    },
+    {
+      "subject": "beer",
+      "file": "beer_1.jpg",
+      "prompt": "a cold glass of golden beer with foam, on a light wooden table, soft natural window light, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
+      "model": "sd-turbo",
+      "steps": 4,
+      "seed": 1000
+    },
+    {
+      "subject": "beer",
+      "file": "beer_2.jpg",
+      "prompt": "a cold glass of golden beer with foam, on a dark rustic wooden table, moody side lighting, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
+      "model": "sd-turbo",
+      "steps": 4,
+      "seed": 1037
+    },
+    {
+      "subject": "red wine",
+      "file": "red_wine_1.jpg",
+      "prompt": "a glass of red wine beside a bottle, on a light wooden table, soft natural window light, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
+      "model": "sd-turbo",
+      "steps": 4,
+      "seed": 1000
+    },
+    {
+      "subject": "red wine",
+      "file": "red_wine_2.jpg",
+      "prompt": "a glass of red wine beside a bottle, on a dark rustic wooden table, moody side lighting, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
+      "model": "sd-turbo",
+      "steps": 4,
+      "seed": 1037
+    },
+    {
+      "subject": "lemonade",
+      "file": "lemonade_1.jpg",
+      "prompt": "a glass of iced lemonade with lemon slices and mint, on a light wooden table, soft natural window light, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
+      "model": "sd-turbo",
+      "steps": 4,
+      "seed": 1000
+    },
+    {
+      "subject": "lemonade",
+      "file": "lemonade_2.jpg",
+      "prompt": "a glass of iced lemonade with lemon slices and mint, on a dark rustic wooden table, moody side lighting, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
+      "model": "sd-turbo",
+      "steps": 4,
+      "seed": 1037
+    },
+    {
+      "subject": "pizza",
+      "file": "pizza_1.jpg",
+      "prompt": "a freshly baked pepperoni pizza with melted cheese, on a light wooden table, soft natural window light, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
+      "model": "sd-turbo",
+      "steps": 4,
+      "seed": 1000
+    },
+    {
+      "subject": "pizza",
+      "file": "pizza_2.jpg",
+      "prompt": "a freshly baked pepperoni pizza with melted cheese, on a dark rustic wooden table, moody side lighting, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
+      "model": "sd-turbo",
+      "steps": 4,
+      "seed": 1037
+    },
+    {
+      "subject": "burger",
+      "file": "burger_1.jpg",
+      "prompt": "a juicy cheeseburger with lettuce, tomato and a sesame bun, on a light wooden table, soft natural window light, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
+      "model": "sd-turbo",
+      "steps": 4,
+      "seed": 1000
+    },
+    {
+      "subject": "burger",
+      "file": "burger_2.jpg",
+      "prompt": "a juicy cheeseburger with lettuce, tomato and a sesame bun, on a dark rustic wooden table, moody side lighting, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
+      "model": "sd-turbo",
+      "steps": 4,
+      "seed": 1037
+    },
+    {
+      "subject": "sandwich",
+      "file": "sandwich_1.jpg",
+      "prompt": "a toasted club sandwich cut in half, on a light wooden table, soft natural window light, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
+      "model": "sd-turbo",
+      "steps": 4,
+      "seed": 1000
+    },
+    {
+      "subject": "sandwich",
+      "file": "sandwich_2.jpg",
+      "prompt": "a toasted club sandwich cut in half, on a dark rustic wooden table, moody side lighting, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
+      "model": "sd-turbo",
+      "steps": 4,
+      "seed": 1037
+    },
+    {
+      "subject": "pasta",
+      "file": "pasta_1.jpg",
+      "prompt": "a plate of spaghetti with tomato sauce and basil, on a light wooden table, soft natural window light, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
+      "model": "sd-turbo",
+      "steps": 4,
+      "seed": 1000
+    },
+    {
+      "subject": "pasta",
+      "file": "pasta_2.jpg",
+      "prompt": "a plate of spaghetti with tomato sauce and basil, on a dark rustic wooden table, moody side lighting, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
+      "model": "sd-turbo",
+      "steps": 4,
+      "seed": 1037
+    },
+    {
+      "subject": "sushi",
+      "file": "sushi_1.jpg",
+      "prompt": "a set of fresh salmon and tuna sushi rolls, on a light wooden table, soft natural window light, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
+      "model": "sd-turbo",
+      "steps": 4,
+      "seed": 1000
+    },
+    {
+      "subject": "sushi",
+      "file": "sushi_2.jpg",
+      "prompt": "a set of fresh salmon and tuna sushi rolls, on a dark rustic wooden table, moody side lighting, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
+      "model": "sd-turbo",
+      "steps": 4,
+      "seed": 1037
+    },
+    {
+      "subject": "salad",
+      "file": "salad_1.jpg",
+      "prompt": "a fresh green salad with tomatoes, cucumber and olives, on a light wooden table, soft natural window light, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
+      "model": "sd-turbo",
+      "steps": 4,
+      "seed": 1000
+    },
+    {
+      "subject": "salad",
+      "file": "salad_2.jpg",
+      "prompt": "a fresh green salad with tomatoes, cucumber and olives, on a dark rustic wooden table, moody side lighting, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
+      "model": "sd-turbo",
+      "steps": 4,
+      "seed": 1037
+    },
+    {
+      "subject": "soup",
+      "file": "soup_1.jpg",
+      "prompt": "a bowl of hot creamy tomato soup with a swirl of cream, on a light wooden table, soft natural window light, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
+      "model": "sd-turbo",
+      "steps": 4,
+      "seed": 1000
+    },
+    {
+      "subject": "soup",
+      "file": "soup_2.jpg",
+      "prompt": "a bowl of hot creamy tomato soup with a swirl of cream, on a dark rustic wooden table, moody side lighting, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
+      "model": "sd-turbo",
+      "steps": 4,
+      "seed": 1037
+    },
+    {
+      "subject": "steak",
+      "file": "steak_1.jpg",
+      "prompt": "a grilled steak with grill marks and herbs, on a light wooden table, soft natural window light, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
+      "model": "sd-turbo",
+      "steps": 4,
+      "seed": 1000
+    },
+    {
+      "subject": "steak",
+      "file": "steak_2.jpg",
+      "prompt": "a grilled steak with grill marks and herbs, on a dark rustic wooden table, moody side lighting, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
+      "model": "sd-turbo",
+      "steps": 4,
+      "seed": 1037
+    },
+    {
+      "subject": "fried chicken",
+      "file": "fried_chicken_1.jpg",
+      "prompt": "crispy golden fried chicken pieces, on a light wooden table, soft natural window light, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
+      "model": "sd-turbo",
+      "steps": 4,
+      "seed": 1000
+    },
+    {
+      "subject": "fried chicken",
+      "file": "fried_chicken_2.jpg",
+      "prompt": "crispy golden fried chicken pieces, on a dark rustic wooden table, moody side lighting, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
+      "model": "sd-turbo",
+      "steps": 4,
+      "seed": 1037
+    },
+    {
+      "subject": "french fries",
+      "file": "french_fries_1.jpg",
+      "prompt": "a serving of crispy golden french fries, on a light wooden table, soft natural window light, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
+      "model": "sd-turbo",
+      "steps": 4,
+      "seed": 1000
+    },
+    {
+      "subject": "french fries",
+      "file": "french_fries_2.jpg",
+      "prompt": "a serving of crispy golden french fries, on a dark rustic wooden table, moody side lighting, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
+      "model": "sd-turbo",
+      "steps": 4,
+      "seed": 1037
+    },
+    {
+      "subject": "tacos",
+      "file": "tacos_1.jpg",
+      "prompt": "three loaded street tacos with fresh toppings, on a light wooden table, soft natural window light, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
+      "model": "sd-turbo",
+      "steps": 4,
+      "seed": 1000
+    },
+    {
+      "subject": "tacos",
+      "file": "tacos_2.jpg",
+      "prompt": "three loaded street tacos with fresh toppings, on a dark rustic wooden table, moody side lighting, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
+      "model": "sd-turbo",
+      "steps": 4,
+      "seed": 1037
+    },
+    {
+      "subject": "ramen",
+      "file": "ramen_1.jpg",
+      "prompt": "a steaming bowl of ramen with egg and noodles, on a light wooden table, soft natural window light, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
+      "model": "sd-turbo",
+      "steps": 4,
+      "seed": 1000
+    },
+    {
+      "subject": "ramen",
+      "file": "ramen_2.jpg",
+      "prompt": "a steaming bowl of ramen with egg and noodles, on a dark rustic wooden table, moody side lighting, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
+      "model": "sd-turbo",
+      "steps": 4,
+      "seed": 1037
+    },
+    {
+      "subject": "biryani",
+      "file": "biryani_1.jpg",
+      "prompt": "a plate of fragrant chicken biryani with saffron rice and raita, on a light wooden table, soft natural window light, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
+      "model": "sd-turbo",
+      "steps": 4,
+      "seed": 1000
+    },
+    {
+      "subject": "biryani",
+      "file": "biryani_2.jpg",
+      "prompt": "a plate of fragrant chicken biryani with saffron rice and raita, on a dark rustic wooden table, moody side lighting, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
+      "model": "sd-turbo",
+      "steps": 4,
+      "seed": 1037
+    },
+    {
+      "subject": "dosa",
+      "file": "dosa_1.jpg",
+      "prompt": "a long thin golden crispy dosa, a South Indian rice crepe, folded on a banana leaf with coconut chutney and sambar in small steel bowls, on a rustic kitchen counter, warm morning light, shallow depth of field, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
+      "model": "sd-turbo",
+      "steps": 4,
+      "seed": 1111
+    },
+    {
+      "subject": "dosa",
+      "file": "dosa_2.jpg",
+      "prompt": "masala dosa, a large crispy golden crepe rolled into a cone on a steel plate, with coconut chutney and sambar, Indian restaurant food photography, on a light wooden table, soft natural window light, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
+      "model": "sd-turbo",
+      "steps": 4,
+      "seed": 1000
+    },
+    {
+      "subject": "samosa",
+      "file": "samosa_1.jpg",
+      "prompt": "crispy golden samosas with green chutney, on a light wooden table, soft natural window light, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
+      "model": "sd-turbo",
+      "steps": 4,
+      "seed": 1000
+    },
+    {
+      "subject": "samosa",
+      "file": "samosa_2.jpg",
+      "prompt": "crispy golden samosas with green chutney, on a dark rustic wooden table, moody side lighting, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
+      "model": "sd-turbo",
+      "steps": 4,
+      "seed": 1037
+    },
+    {
+      "subject": "pancakes",
+      "file": "pancakes_1.jpg",
+      "prompt": "a stack of fluffy pancakes with maple syrup and berries, on a light wooden table, soft natural window light, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
+      "model": "sd-turbo",
+      "steps": 4,
+      "seed": 1000
+    },
+    {
+      "subject": "pancakes",
+      "file": "pancakes_2.jpg",
+      "prompt": "a stack of fluffy pancakes with maple syrup and berries, on a dark rustic wooden table, moody side lighting, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
+      "model": "sd-turbo",
+      "steps": 4,
+      "seed": 1037
+    },
+    {
+      "subject": "donut",
+      "file": "donut_1.jpg",
+      "prompt": "a glazed donut with sprinkles, on a light wooden table, soft natural window light, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
+      "model": "sd-turbo",
+      "steps": 4,
+      "seed": 1000
+    },
+    {
+      "subject": "donut",
+      "file": "donut_2.jpg",
+      "prompt": "a glazed donut with sprinkles, on a dark rustic wooden table, moody side lighting, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
+      "model": "sd-turbo",
+      "steps": 4,
+      "seed": 1037
+    },
+    {
+      "subject": "chocolate cake",
+      "file": "chocolate_cake_1.jpg",
+      "prompt": "a slice of rich chocolate cake with ganache, on a light wooden table, soft natural window light, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
+      "model": "sd-turbo",
+      "steps": 4,
+      "seed": 1000
+    },
+    {
+      "subject": "chocolate cake",
+      "file": "chocolate_cake_3.jpg",
+      "prompt": "a slice of rich chocolate cake with ganache, on a clean white seamless backdrop, soft studio light, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
+      "model": "sd-turbo",
+      "steps": 4,
+      "seed": 1074
+    },
+    {
+      "subject": "ice cream",
+      "file": "ice_cream_1.jpg",
+      "prompt": "two scoops of ice cream in a cone, on a light wooden table, soft natural window light, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
+      "model": "sd-turbo",
+      "steps": 4,
+      "seed": 1000
+    },
+    {
+      "subject": "ice cream",
+      "file": "ice_cream_2.jpg",
+      "prompt": "two scoops of ice cream in a cone, on a dark rustic wooden table, moody side lighting, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
+      "model": "sd-turbo",
+      "steps": 4,
+      "seed": 1037
+    },
+    {
+      "subject": "cookies",
+      "file": "cookies_1.jpg",
+      "prompt": "freshly baked chocolate chip cookies, on a light wooden table, soft natural window light, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
+      "model": "sd-turbo",
+      "steps": 4,
+      "seed": 1000
+    },
+    {
+      "subject": "cookies",
+      "file": "cookies_2.jpg",
+      "prompt": "freshly baked chocolate chip cookies, on a dark rustic wooden table, moody side lighting, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
+      "model": "sd-turbo",
+      "steps": 4,
+      "seed": 1037
+    },
+    {
+      "subject": "bread",
+      "file": "bread_1.jpg",
+      "prompt": "a rustic loaf of crusty sourdough bread, sliced, on a light wooden table, soft natural window light, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
+      "model": "sd-turbo",
+      "steps": 4,
+      "seed": 1000
+    },
+    {
+      "subject": "bread",
+      "file": "bread_2.jpg",
+      "prompt": "a rustic loaf of crusty sourdough bread, sliced, on a dark rustic wooden table, moody side lighting, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
+      "model": "sd-turbo",
+      "steps": 4,
+      "seed": 1037
+    },
+    {
+      "subject": "strawberry",
+      "file": "strawberry_1.jpg",
+      "prompt": "a handful of ripe red strawberries with green leaves, on a light wooden table, soft natural window light, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
+      "model": "sd-turbo",
+      "steps": 4,
+      "seed": 1000
+    },
+    {
+      "subject": "strawberry",
+      "file": "strawberry_2.jpg",
+      "prompt": "a handful of ripe red strawberries with green leaves, on a dark rustic wooden table, moody side lighting, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
+      "model": "sd-turbo",
+      "steps": 4,
+      "seed": 1037
+    },
+    {
+      "subject": "grapes",
+      "file": "grapes_1.jpg",
+      "prompt": "a bunch of fresh purple grapes, on a light wooden table, soft natural window light, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
+      "model": "sd-turbo",
+      "steps": 4,
+      "seed": 1000
+    },
+    {
+      "subject": "grapes",
+      "file": "grapes_2.jpg",
+      "prompt": "a bunch of fresh purple grapes, on a dark rustic wooden table, moody side lighting, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
+      "model": "sd-turbo",
+      "steps": 4,
+      "seed": 1037
+    },
+    {
+      "subject": "watermelon",
+      "file": "watermelon_2.jpg",
+      "prompt": "a wedge of juicy red watermelon with seeds, on a dark rustic wooden table, moody side lighting, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
+      "model": "sd-turbo",
+      "steps": 4,
+      "seed": 1037
+    },
+    {
+      "subject": "watermelon",
+      "file": "watermelon_3.jpg",
+      "prompt": "a wedge of juicy red watermelon with seeds, on a clean white seamless backdrop, soft studio light, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
+      "model": "sd-turbo",
+      "steps": 4,
+      "seed": 1074
+    },
+    {
+      "subject": "mango",
+      "file": "mango_1.jpg",
+      "prompt": "a ripe golden mango, whole and sliced, on a light wooden table, soft natural window light, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
+      "model": "sd-turbo",
+      "steps": 4,
+      "seed": 1000
+    },
+    {
+      "subject": "mango",
+      "file": "mango_2.jpg",
+      "prompt": "a ripe golden mango, whole and sliced, on a dark rustic wooden table, moody side lighting, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
+      "model": "sd-turbo",
+      "steps": 4,
+      "seed": 1037
+    },
+    {
+      "subject": "pineapple",
+      "file": "pineapple_1.jpg",
+      "prompt": "a fresh whole pineapple with a cut slice, on a light wooden table, soft natural window light, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
+      "model": "sd-turbo",
+      "steps": 4,
+      "seed": 1000
+    },
+    {
+      "subject": "pineapple",
+      "file": "pineapple_2.jpg",
+      "prompt": "a fresh whole pineapple with a cut slice, on a dark rustic wooden table, moody side lighting, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
+      "model": "sd-turbo",
+      "steps": 4,
+      "seed": 1037
+    },
+    {
+      "subject": "pomegranate",
+      "file": "pomegranate_1.jpg",
+      "prompt": "a split pomegranate showing red seeds, on a light wooden table, soft natural window light, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
+      "model": "sd-turbo",
+      "steps": 4,
+      "seed": 1000
+    },
+    {
+      "subject": "pomegranate",
+      "file": "pomegranate_2.jpg",
+      "prompt": "a split pomegranate showing red seeds, on a dark rustic wooden table, moody side lighting, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
+      "model": "sd-turbo",
+      "steps": 4,
+      "seed": 1037
+    },
+    {
+      "subject": "cherries",
+      "file": "cherries_1.jpg",
+      "prompt": "a pile of glossy red cherries with stems, on a light wooden table, soft natural window light, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
+      "model": "sd-turbo",
+      "steps": 4,
+      "seed": 1000
+    },
+    {
+      "subject": "cherries",
+      "file": "cherries_2.jpg",
+      "prompt": "a pile of glossy red cherries with stems, on a dark rustic wooden table, moody side lighting, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
+      "model": "sd-turbo",
+      "steps": 4,
+      "seed": 1037
+    },
+    {
+      "subject": "kiwi",
+      "file": "kiwi_1.jpg",
+      "prompt": "kiwi fruit, whole and halved showing green flesh, on a light wooden table, soft natural window light, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
+      "model": "sd-turbo",
+      "steps": 4,
+      "seed": 1000
+    },
+    {
+      "subject": "kiwi",
+      "file": "kiwi_2.jpg",
+      "prompt": "kiwi fruit, whole and halved showing green flesh, on a dark rustic wooden table, moody side lighting, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
+      "model": "sd-turbo",
+      "steps": 4,
+      "seed": 1037
+    },
+    {
+      "subject": "papaya",
+      "file": "papaya_2.jpg",
+      "prompt": "a halved ripe papaya with orange flesh and black seeds, on a dark rustic wooden table, moody side lighting, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
+      "model": "sd-turbo",
+      "steps": 4,
+      "seed": 1037
+    },
+    {
+      "subject": "papaya",
+      "file": "papaya_3.jpg",
+      "prompt": "a halved ripe papaya with orange flesh and black seeds, on a clean white seamless backdrop, soft studio light, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
+      "model": "sd-turbo",
+      "steps": 4,
+      "seed": 1074
+    },
+    {
+      "subject": "blueberries",
+      "file": "blueberries_1.jpg",
+      "prompt": "a bowl of fresh blueberries, on a light wooden table, soft natural window light, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
+      "model": "sd-turbo",
+      "steps": 4,
+      "seed": 1000
+    },
+    {
+      "subject": "blueberries",
+      "file": "blueberries_2.jpg",
+      "prompt": "a bowl of fresh blueberries, on a dark rustic wooden table, moody side lighting, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
+      "model": "sd-turbo",
+      "steps": 4,
+      "seed": 1037
+    },
     {
       "subject": "apple",
       "file": "apple_1.jpg",
@@ -243,801 +1043,321 @@
       "seed": 1111
     },
     {
-      "subject": "pizza",
-      "file": "pizza_1.jpg",
-      "prompt": "a freshly baked pepperoni pizza with melted cheese, on a light wooden table, soft natural window light, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
+      "subject": "butter chicken",
+      "file": "butter_chicken_1.jpg",
+      "prompt": "a bowl of creamy orange butter chicken curry with a swirl of cream, served with naan, on a light wooden table, soft natural window light, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
       "model": "sd-turbo",
       "steps": 4,
       "seed": 1000
     },
     {
-      "subject": "pizza",
-      "file": "pizza_2.jpg",
-      "prompt": "a freshly baked pepperoni pizza with melted cheese, on a dark rustic wooden table, moody side lighting, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
-      "model": "sd-turbo",
-      "steps": 4,
-      "seed": 1037
-    },
-    {
-      "subject": "burger",
-      "file": "burger_1.jpg",
-      "prompt": "a juicy cheeseburger with lettuce, tomato and a sesame bun, on a light wooden table, soft natural window light, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
-      "model": "sd-turbo",
-      "steps": 4,
-      "seed": 1000
-    },
-    {
-      "subject": "burger",
-      "file": "burger_2.jpg",
-      "prompt": "a juicy cheeseburger with lettuce, tomato and a sesame bun, on a dark rustic wooden table, moody side lighting, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
-      "model": "sd-turbo",
-      "steps": 4,
-      "seed": 1037
-    },
-    {
-      "subject": "sandwich",
-      "file": "sandwich_1.jpg",
-      "prompt": "a toasted club sandwich cut in half, on a light wooden table, soft natural window light, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
-      "model": "sd-turbo",
-      "steps": 4,
-      "seed": 1000
-    },
-    {
-      "subject": "sandwich",
-      "file": "sandwich_2.jpg",
-      "prompt": "a toasted club sandwich cut in half, on a dark rustic wooden table, moody side lighting, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
-      "model": "sd-turbo",
-      "steps": 4,
-      "seed": 1037
-    },
-    {
-      "subject": "pasta",
-      "file": "pasta_1.jpg",
-      "prompt": "a plate of spaghetti with tomato sauce and basil, on a light wooden table, soft natural window light, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
-      "model": "sd-turbo",
-      "steps": 4,
-      "seed": 1000
-    },
-    {
-      "subject": "pasta",
-      "file": "pasta_2.jpg",
-      "prompt": "a plate of spaghetti with tomato sauce and basil, on a dark rustic wooden table, moody side lighting, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
-      "model": "sd-turbo",
-      "steps": 4,
-      "seed": 1037
-    },
-    {
-      "subject": "sushi",
-      "file": "sushi_1.jpg",
-      "prompt": "a set of fresh salmon and tuna sushi rolls, on a light wooden table, soft natural window light, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
-      "model": "sd-turbo",
-      "steps": 4,
-      "seed": 1000
-    },
-    {
-      "subject": "sushi",
-      "file": "sushi_2.jpg",
-      "prompt": "a set of fresh salmon and tuna sushi rolls, on a dark rustic wooden table, moody side lighting, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
-      "model": "sd-turbo",
-      "steps": 4,
-      "seed": 1037
-    },
-    {
-      "subject": "salad",
-      "file": "salad_1.jpg",
-      "prompt": "a fresh green salad with tomatoes, cucumber and olives, on a light wooden table, soft natural window light, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
-      "model": "sd-turbo",
-      "steps": 4,
-      "seed": 1000
-    },
-    {
-      "subject": "salad",
-      "file": "salad_2.jpg",
-      "prompt": "a fresh green salad with tomatoes, cucumber and olives, on a dark rustic wooden table, moody side lighting, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
-      "model": "sd-turbo",
-      "steps": 4,
-      "seed": 1037
-    },
-    {
-      "subject": "soup",
-      "file": "soup_1.jpg",
-      "prompt": "a bowl of hot creamy tomato soup with a swirl of cream, on a light wooden table, soft natural window light, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
-      "model": "sd-turbo",
-      "steps": 4,
-      "seed": 1000
-    },
-    {
-      "subject": "soup",
-      "file": "soup_2.jpg",
-      "prompt": "a bowl of hot creamy tomato soup with a swirl of cream, on a dark rustic wooden table, moody side lighting, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
-      "model": "sd-turbo",
-      "steps": 4,
-      "seed": 1037
-    },
-    {
-      "subject": "steak",
-      "file": "steak_1.jpg",
-      "prompt": "a grilled steak with grill marks and herbs, on a light wooden table, soft natural window light, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
-      "model": "sd-turbo",
-      "steps": 4,
-      "seed": 1000
-    },
-    {
-      "subject": "steak",
-      "file": "steak_2.jpg",
-      "prompt": "a grilled steak with grill marks and herbs, on a dark rustic wooden table, moody side lighting, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
-      "model": "sd-turbo",
-      "steps": 4,
-      "seed": 1037
-    },
-    {
-      "subject": "fried chicken",
-      "file": "fried_chicken_1.jpg",
-      "prompt": "crispy golden fried chicken pieces, on a light wooden table, soft natural window light, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
-      "model": "sd-turbo",
-      "steps": 4,
-      "seed": 1000
-    },
-    {
-      "subject": "fried chicken",
-      "file": "fried_chicken_2.jpg",
-      "prompt": "crispy golden fried chicken pieces, on a dark rustic wooden table, moody side lighting, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
-      "model": "sd-turbo",
-      "steps": 4,
-      "seed": 1037
-    },
-    {
-      "subject": "french fries",
-      "file": "french_fries_1.jpg",
-      "prompt": "a serving of crispy golden french fries, on a light wooden table, soft natural window light, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
-      "model": "sd-turbo",
-      "steps": 4,
-      "seed": 1000
-    },
-    {
-      "subject": "french fries",
-      "file": "french_fries_2.jpg",
-      "prompt": "a serving of crispy golden french fries, on a dark rustic wooden table, moody side lighting, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
-      "model": "sd-turbo",
-      "steps": 4,
-      "seed": 1037
-    },
-    {
-      "subject": "tacos",
-      "file": "tacos_1.jpg",
-      "prompt": "three loaded street tacos with fresh toppings, on a light wooden table, soft natural window light, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
-      "model": "sd-turbo",
-      "steps": 4,
-      "seed": 1000
-    },
-    {
-      "subject": "tacos",
-      "file": "tacos_2.jpg",
-      "prompt": "three loaded street tacos with fresh toppings, on a dark rustic wooden table, moody side lighting, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
-      "model": "sd-turbo",
-      "steps": 4,
-      "seed": 1037
-    },
-    {
-      "subject": "ramen",
-      "file": "ramen_1.jpg",
-      "prompt": "a steaming bowl of ramen with egg and noodles, on a light wooden table, soft natural window light, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
-      "model": "sd-turbo",
-      "steps": 4,
-      "seed": 1000
-    },
-    {
-      "subject": "ramen",
-      "file": "ramen_2.jpg",
-      "prompt": "a steaming bowl of ramen with egg and noodles, on a dark rustic wooden table, moody side lighting, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
-      "model": "sd-turbo",
-      "steps": 4,
-      "seed": 1037
-    },
-    {
-      "subject": "biryani",
-      "file": "biryani_1.jpg",
-      "prompt": "a plate of fragrant chicken biryani with saffron rice and raita, on a light wooden table, soft natural window light, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
-      "model": "sd-turbo",
-      "steps": 4,
-      "seed": 1000
-    },
-    {
-      "subject": "biryani",
-      "file": "biryani_2.jpg",
-      "prompt": "a plate of fragrant chicken biryani with saffron rice and raita, on a dark rustic wooden table, moody side lighting, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
-      "model": "sd-turbo",
-      "steps": 4,
-      "seed": 1037
-    },
-    {
-      "subject": "samosa",
-      "file": "samosa_1.jpg",
-      "prompt": "crispy golden samosas with green chutney, on a light wooden table, soft natural window light, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
-      "model": "sd-turbo",
-      "steps": 4,
-      "seed": 1000
-    },
-    {
-      "subject": "samosa",
-      "file": "samosa_2.jpg",
-      "prompt": "crispy golden samosas with green chutney, on a dark rustic wooden table, moody side lighting, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
-      "model": "sd-turbo",
-      "steps": 4,
-      "seed": 1037
-    },
-    {
-      "subject": "pancakes",
-      "file": "pancakes_1.jpg",
-      "prompt": "a stack of fluffy pancakes with maple syrup and berries, on a light wooden table, soft natural window light, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
-      "model": "sd-turbo",
-      "steps": 4,
-      "seed": 1000
-    },
-    {
-      "subject": "pancakes",
-      "file": "pancakes_2.jpg",
-      "prompt": "a stack of fluffy pancakes with maple syrup and berries, on a dark rustic wooden table, moody side lighting, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
-      "model": "sd-turbo",
-      "steps": 4,
-      "seed": 1037
-    },
-    {
-      "subject": "donut",
-      "file": "donut_1.jpg",
-      "prompt": "a glazed donut with sprinkles, on a light wooden table, soft natural window light, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
-      "model": "sd-turbo",
-      "steps": 4,
-      "seed": 1000
-    },
-    {
-      "subject": "donut",
-      "file": "donut_2.jpg",
-      "prompt": "a glazed donut with sprinkles, on a dark rustic wooden table, moody side lighting, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
-      "model": "sd-turbo",
-      "steps": 4,
-      "seed": 1037
-    },
-    {
-      "subject": "chocolate cake",
-      "file": "chocolate_cake_1.jpg",
-      "prompt": "a slice of rich chocolate cake with ganache, on a light wooden table, soft natural window light, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
-      "model": "sd-turbo",
-      "steps": 4,
-      "seed": 1000
-    },
-    {
-      "subject": "chocolate cake",
-      "file": "chocolate_cake_3.jpg",
-      "prompt": "a slice of rich chocolate cake with ganache, on a clean white seamless backdrop, soft studio light, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
+      "subject": "butter chicken",
+      "file": "butter_chicken_3.jpg",
+      "prompt": "a bowl of creamy orange butter chicken curry with a swirl of cream, served with naan, on a clean white seamless backdrop, soft studio light, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
       "model": "sd-turbo",
       "steps": 4,
       "seed": 1074
     },
     {
-      "subject": "ice cream",
-      "file": "ice_cream_1.jpg",
-      "prompt": "two scoops of ice cream in a cone, on a light wooden table, soft natural window light, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
+      "subject": "paneer tikka",
+      "file": "paneer_tikka_1.jpg",
+      "prompt": "grilled paneer tikka cubes on skewers with onions and peppers, green chutney on the side, on a light wooden table, soft natural window light, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
       "model": "sd-turbo",
       "steps": 4,
       "seed": 1000
     },
     {
-      "subject": "ice cream",
-      "file": "ice_cream_2.jpg",
-      "prompt": "two scoops of ice cream in a cone, on a dark rustic wooden table, moody side lighting, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
+      "subject": "paneer tikka",
+      "file": "paneer_tikka_2.jpg",
+      "prompt": "grilled paneer tikka cubes on skewers with onions and peppers, green chutney on the side, on a dark rustic wooden table, moody side lighting, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
       "model": "sd-turbo",
       "steps": 4,
       "seed": 1037
     },
     {
-      "subject": "cookies",
-      "file": "cookies_1.jpg",
-      "prompt": "freshly baked chocolate chip cookies, on a light wooden table, soft natural window light, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
+      "subject": "palak paneer",
+      "file": "palak_paneer_1.jpg",
+      "prompt": "a bowl of green palak paneer, spinach curry with cubes of paneer cheese, on a light wooden table, soft natural window light, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
       "model": "sd-turbo",
       "steps": 4,
       "seed": 1000
     },
     {
-      "subject": "cookies",
-      "file": "cookies_2.jpg",
-      "prompt": "freshly baked chocolate chip cookies, on a dark rustic wooden table, moody side lighting, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
+      "subject": "palak paneer",
+      "file": "palak_paneer_2.jpg",
+      "prompt": "a bowl of green palak paneer, spinach curry with cubes of paneer cheese, on a dark rustic wooden table, moody side lighting, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
       "model": "sd-turbo",
       "steps": 4,
       "seed": 1037
     },
     {
-      "subject": "bread",
-      "file": "bread_1.jpg",
-      "prompt": "a rustic loaf of crusty sourdough bread, sliced, on a light wooden table, soft natural window light, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
+      "subject": "chole bhature",
+      "file": "chole_bhature_3.jpg",
+      "prompt": "chole bhature, a plate of chickpea curry with two puffed fried bhatura breads and sliced onion, on a clean white seamless backdrop, soft studio light, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
       "model": "sd-turbo",
       "steps": 4,
-      "seed": 1000
+      "seed": 1074
     },
     {
-      "subject": "bread",
-      "file": "bread_2.jpg",
-      "prompt": "a rustic loaf of crusty sourdough bread, sliced, on a dark rustic wooden table, moody side lighting, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
+      "subject": "chole bhature",
+      "file": "chole_bhature_6.jpg",
+      "prompt": "chole bhature, a plate of chickpea curry with two puffed fried bhatura breads and sliced onion, on a marble surface, elegant, soft shadows, restaurant style, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
       "model": "sd-turbo",
       "steps": 4,
-      "seed": 1037
+      "seed": 1185
     },
     {
-      "subject": "coffee",
-      "file": "coffee_1.jpg",
-      "prompt": "a cup of cappuccino with latte art and steam, on a light wooden table, soft natural window light, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
+      "subject": "idli",
+      "file": "idli_3.jpg",
+      "prompt": "four soft white steamed idli rice cakes with sambar and coconut chutney in steel bowls on a banana leaf, on a clean white seamless backdrop, soft studio light, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
       "model": "sd-turbo",
       "steps": 4,
-      "seed": 1000
+      "seed": 1074
     },
     {
-      "subject": "coffee",
-      "file": "coffee_2.jpg",
-      "prompt": "a cup of cappuccino with latte art and steam, on a dark rustic wooden table, moody side lighting, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
-      "model": "sd-turbo",
-      "steps": 4,
-      "seed": 1037
-    },
-    {
-      "subject": "masala chai",
-      "file": "masala_chai_1.jpg",
-      "prompt": "a glass cup of hot masala chai with spices, on a light wooden table, soft natural window light, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
-      "model": "sd-turbo",
-      "steps": 4,
-      "seed": 1000
-    },
-    {
-      "subject": "masala chai",
-      "file": "masala_chai_2.jpg",
-      "prompt": "a glass cup of hot masala chai with spices, on a dark rustic wooden table, moody side lighting, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
-      "model": "sd-turbo",
-      "steps": 4,
-      "seed": 1037
-    },
-    {
-      "subject": "orange juice",
-      "file": "orange_juice_1.jpg",
-      "prompt": "a tall glass of fresh orange juice with ice, on a light wooden table, soft natural window light, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
-      "model": "sd-turbo",
-      "steps": 4,
-      "seed": 1000
-    },
-    {
-      "subject": "orange juice",
-      "file": "orange_juice_2.jpg",
-      "prompt": "a tall glass of fresh orange juice with ice, on a dark rustic wooden table, moody side lighting, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
-      "model": "sd-turbo",
-      "steps": 4,
-      "seed": 1037
-    },
-    {
-      "subject": "smoothie",
-      "file": "smoothie_1.jpg",
-      "prompt": "a thick berry smoothie in a glass with a straw, on a light wooden table, soft natural window light, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
-      "model": "sd-turbo",
-      "steps": 4,
-      "seed": 1000
-    },
-    {
-      "subject": "smoothie",
-      "file": "smoothie_2.jpg",
-      "prompt": "a thick berry smoothie in a glass with a straw, on a dark rustic wooden table, moody side lighting, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
-      "model": "sd-turbo",
-      "steps": 4,
-      "seed": 1037
-    },
-    {
-      "subject": "milkshake",
-      "file": "milkshake_1.jpg",
-      "prompt": "a chocolate milkshake with whipped cream and a cherry, on a light wooden table, soft natural window light, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
-      "model": "sd-turbo",
-      "steps": 4,
-      "seed": 1000
-    },
-    {
-      "subject": "milkshake",
-      "file": "milkshake_2.jpg",
-      "prompt": "a chocolate milkshake with whipped cream and a cherry, on a dark rustic wooden table, moody side lighting, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
-      "model": "sd-turbo",
-      "steps": 4,
-      "seed": 1037
-    },
-    {
-      "subject": "cocktail",
-      "file": "cocktail_1.jpg",
-      "prompt": "a colourful cocktail in a glass with ice and a garnish, on a light wooden table, soft natural window light, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
-      "model": "sd-turbo",
-      "steps": 4,
-      "seed": 1000
-    },
-    {
-      "subject": "cocktail",
-      "file": "cocktail_2.jpg",
-      "prompt": "a colourful cocktail in a glass with ice and a garnish, on a dark rustic wooden table, moody side lighting, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
-      "model": "sd-turbo",
-      "steps": 4,
-      "seed": 1037
-    },
-    {
-      "subject": "beer",
-      "file": "beer_1.jpg",
-      "prompt": "a cold glass of golden beer with foam, on a light wooden table, soft natural window light, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
-      "model": "sd-turbo",
-      "steps": 4,
-      "seed": 1000
-    },
-    {
-      "subject": "beer",
-      "file": "beer_2.jpg",
-      "prompt": "a cold glass of golden beer with foam, on a dark rustic wooden table, moody side lighting, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
-      "model": "sd-turbo",
-      "steps": 4,
-      "seed": 1037
-    },
-    {
-      "subject": "red wine",
-      "file": "red_wine_1.jpg",
-      "prompt": "a glass of red wine beside a bottle, on a light wooden table, soft natural window light, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
-      "model": "sd-turbo",
-      "steps": 4,
-      "seed": 1000
-    },
-    {
-      "subject": "red wine",
-      "file": "red_wine_2.jpg",
-      "prompt": "a glass of red wine beside a bottle, on a dark rustic wooden table, moody side lighting, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
-      "model": "sd-turbo",
-      "steps": 4,
-      "seed": 1037
-    },
-    {
-      "subject": "lemonade",
-      "file": "lemonade_1.jpg",
-      "prompt": "a glass of iced lemonade with lemon slices and mint, on a light wooden table, soft natural window light, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
-      "model": "sd-turbo",
-      "steps": 4,
-      "seed": 1000
-    },
-    {
-      "subject": "lemonade",
-      "file": "lemonade_2.jpg",
-      "prompt": "a glass of iced lemonade with lemon slices and mint, on a dark rustic wooden table, moody side lighting, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
-      "model": "sd-turbo",
-      "steps": 4,
-      "seed": 1037
-    },
-    {
-      "subject": "dosa",
-      "file": "dosa_1.jpg",
-      "prompt": "a long thin golden crispy dosa, a South Indian rice crepe, folded on a banana leaf with coconut chutney and sambar in small steel bowls, on a rustic kitchen counter, warm morning light, shallow depth of field, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
+      "subject": "idli",
+      "file": "idli_4.jpg",
+      "prompt": "four soft white steamed idli rice cakes with sambar and coconut chutney in steel bowls on a banana leaf, on a rustic kitchen counter, warm morning light, shallow depth of field, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
       "model": "sd-turbo",
       "steps": 4,
       "seed": 1111
     },
     {
-      "subject": "dosa",
-      "file": "dosa_2.jpg",
-      "prompt": "masala dosa, a large crispy golden crepe rolled into a cone on a steel plate, with coconut chutney and sambar, Indian restaurant food photography, on a light wooden table, soft natural window light, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
-      "model": "sd-turbo",
-      "steps": 4,
-      "seed": 1000
-    },
-    {
-      "subject": "cheesecake",
-      "file": "cheesecake_1.jpg",
-      "prompt": "a slice of creamy New York cheesecake with strawberry sauce, on a light wooden table, soft natural window light, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
-      "model": "sd-turbo",
-      "steps": 4,
-      "seed": 1000
-    },
-    {
-      "subject": "cheesecake",
-      "file": "cheesecake_2.jpg",
-      "prompt": "a slice of creamy New York cheesecake with strawberry sauce, on a dark rustic wooden table, moody side lighting, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
-      "model": "sd-turbo",
-      "steps": 4,
-      "seed": 1037
-    },
-    {
-      "subject": "brownie",
-      "file": "brownie_1.jpg",
-      "prompt": "a stack of fudgy chocolate brownies with a dusting of cocoa, on a light wooden table, soft natural window light, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
-      "model": "sd-turbo",
-      "steps": 4,
-      "seed": 1000
-    },
-    {
-      "subject": "brownie",
-      "file": "brownie_2.jpg",
-      "prompt": "a stack of fudgy chocolate brownies with a dusting of cocoa, on a dark rustic wooden table, moody side lighting, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
-      "model": "sd-turbo",
-      "steps": 4,
-      "seed": 1037
-    },
-    {
-      "subject": "tiramisu",
-      "file": "tiramisu_1.jpg",
-      "prompt": "a square slice of tiramisu dusted with cocoa powder, on a light wooden table, soft natural window light, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
-      "model": "sd-turbo",
-      "steps": 4,
-      "seed": 1000
-    },
-    {
-      "subject": "tiramisu",
-      "file": "tiramisu_2.jpg",
-      "prompt": "a square slice of tiramisu dusted with cocoa powder, on a dark rustic wooden table, moody side lighting, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
-      "model": "sd-turbo",
-      "steps": 4,
-      "seed": 1037
-    },
-    {
-      "subject": "macarons",
-      "file": "macarons_1.jpg",
-      "prompt": "a row of colourful French macarons in pastel shades, on a light wooden table, soft natural window light, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
-      "model": "sd-turbo",
-      "steps": 4,
-      "seed": 1000
-    },
-    {
-      "subject": "macarons",
-      "file": "macarons_2.jpg",
-      "prompt": "a row of colourful French macarons in pastel shades, on a dark rustic wooden table, moody side lighting, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
-      "model": "sd-turbo",
-      "steps": 4,
-      "seed": 1037
-    },
-    {
-      "subject": "waffles",
-      "file": "waffles_1.jpg",
-      "prompt": "golden Belgian waffles with fresh berries and syrup, on a light wooden table, soft natural window light, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
-      "model": "sd-turbo",
-      "steps": 4,
-      "seed": 1000
-    },
-    {
-      "subject": "waffles",
-      "file": "waffles_2.jpg",
-      "prompt": "golden Belgian waffles with fresh berries and syrup, on a dark rustic wooden table, moody side lighting, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
-      "model": "sd-turbo",
-      "steps": 4,
-      "seed": 1037
-    },
-    {
-      "subject": "apple pie",
-      "file": "apple_pie_2.jpg",
-      "prompt": "a golden lattice apple pie with a slice taken out, on a dark rustic wooden table, moody side lighting, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
-      "model": "sd-turbo",
-      "steps": 4,
-      "seed": 1037
-    },
-    {
-      "subject": "apple pie",
-      "file": "apple_pie_3.jpg",
-      "prompt": "a golden lattice apple pie with a slice taken out, on a clean white seamless backdrop, soft studio light, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
+      "subject": "vada pav",
+      "file": "vada_pav_3.jpg",
+      "prompt": "vada pav, an Indian street food burger with a fried potato patty in a soft bun with red and green chutney, on a clean white seamless backdrop, soft studio light, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
       "model": "sd-turbo",
       "steps": 4,
       "seed": 1074
     },
     {
-      "subject": "cinnamon roll",
-      "file": "cinnamon_roll_2.jpg",
-      "prompt": "a warm cinnamon roll with white icing, on a dark rustic wooden table, moody side lighting, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
+      "subject": "vada pav",
+      "file": "vada_pav_4.jpg",
+      "prompt": "vada pav, an Indian street food burger with a fried potato patty in a soft bun with red and green chutney, on a rustic kitchen counter, warm morning light, shallow depth of field, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
+      "model": "sd-turbo",
+      "steps": 4,
+      "seed": 1111
+    },
+    {
+      "subject": "pav bhaji",
+      "file": "pav_bhaji_1.jpg",
+      "prompt": "pav bhaji, a plate of spiced mashed vegetable curry with butter on top and buttered bread rolls, on a light wooden table, soft natural window light, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
+      "model": "sd-turbo",
+      "steps": 4,
+      "seed": 1000
+    },
+    {
+      "subject": "pav bhaji",
+      "file": "pav_bhaji_2.jpg",
+      "prompt": "pav bhaji, a plate of spiced mashed vegetable curry with butter on top and buttered bread rolls, on a dark rustic wooden table, moody side lighting, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
       "model": "sd-turbo",
       "steps": 4,
       "seed": 1037
     },
     {
-      "subject": "cinnamon roll",
-      "file": "cinnamon_roll_3.jpg",
-      "prompt": "a warm cinnamon roll with white icing, on a clean white seamless backdrop, soft studio light, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
+      "subject": "naan",
+      "file": "naan_1.jpg",
+      "prompt": "freshly baked garlic naan bread with butter and coriander, in a basket, on a light wooden table, soft natural window light, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
+      "model": "sd-turbo",
+      "steps": 4,
+      "seed": 1000
+    },
+    {
+      "subject": "naan",
+      "file": "naan_2.jpg",
+      "prompt": "freshly baked garlic naan bread with butter and coriander, in a basket, on a dark rustic wooden table, moody side lighting, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
+      "model": "sd-turbo",
+      "steps": 4,
+      "seed": 1037
+    },
+    {
+      "subject": "dal makhani",
+      "file": "dal_makhani_1.jpg",
+      "prompt": "a bowl of creamy dark dal makhani lentil curry with a swirl of cream and butter, on a light wooden table, soft natural window light, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
+      "model": "sd-turbo",
+      "steps": 4,
+      "seed": 1000
+    },
+    {
+      "subject": "dal makhani",
+      "file": "dal_makhani_2.jpg",
+      "prompt": "a bowl of creamy dark dal makhani lentil curry with a swirl of cream and butter, on a dark rustic wooden table, moody side lighting, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
+      "model": "sd-turbo",
+      "steps": 4,
+      "seed": 1037
+    },
+    {
+      "subject": "rajma chawal",
+      "file": "rajma_chawal_1.jpg",
+      "prompt": "rajma chawal, a plate of red kidney bean curry with steamed white rice, on a light wooden table, soft natural window light, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
+      "model": "sd-turbo",
+      "steps": 4,
+      "seed": 1000
+    },
+    {
+      "subject": "rajma chawal",
+      "file": "rajma_chawal_2.jpg",
+      "prompt": "rajma chawal, a plate of red kidney bean curry with steamed white rice, on a dark rustic wooden table, moody side lighting, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
+      "model": "sd-turbo",
+      "steps": 4,
+      "seed": 1037
+    },
+    {
+      "subject": "aloo paratha",
+      "file": "aloo_paratha_1.jpg",
+      "prompt": "a golden aloo paratha flatbread with a pat of butter, with yogurt and pickle, on a light wooden table, soft natural window light, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
+      "model": "sd-turbo",
+      "steps": 4,
+      "seed": 1000
+    },
+    {
+      "subject": "aloo paratha",
+      "file": "aloo_paratha_2.jpg",
+      "prompt": "a golden aloo paratha flatbread with a pat of butter, with yogurt and pickle, on a dark rustic wooden table, moody side lighting, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
+      "model": "sd-turbo",
+      "steps": 4,
+      "seed": 1037
+    },
+    {
+      "subject": "pani puri",
+      "file": "pani_puri_2.jpg",
+      "prompt": "pani puri, crisp hollow puris filled with spiced water, served on a plate, on a dark rustic wooden table, moody side lighting, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
+      "model": "sd-turbo",
+      "steps": 4,
+      "seed": 1037
+    },
+    {
+      "subject": "pani puri",
+      "file": "pani_puri_3.jpg",
+      "prompt": "pani puri, crisp hollow puris filled with spiced water, served on a plate, on a clean white seamless backdrop, soft studio light, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
       "model": "sd-turbo",
       "steps": 4,
       "seed": 1074
     },
     {
-      "subject": "gulab jamun",
-      "file": "gulab_jamun_1.jpg",
-      "prompt": "gulab jamun, round Indian sweets soaked in syrup, in a small bowl, on a light wooden table, soft natural window light, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
+      "subject": "dhokla",
+      "file": "dhokla_1.jpg",
+      "prompt": "soft yellow square dhokla, steamed Gujarati snack, with green chutney and mustard seeds, on a light wooden table, soft natural window light, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
       "model": "sd-turbo",
       "steps": 4,
       "seed": 1000
     },
     {
-      "subject": "gulab jamun",
-      "file": "gulab_jamun_2.jpg",
-      "prompt": "gulab jamun, round Indian sweets soaked in syrup, in a small bowl, on a dark rustic wooden table, moody side lighting, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
+      "subject": "dhokla",
+      "file": "dhokla_2.jpg",
+      "prompt": "soft yellow square dhokla, steamed Gujarati snack, with green chutney and mustard seeds, on a dark rustic wooden table, moody side lighting, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
       "model": "sd-turbo",
       "steps": 4,
       "seed": 1037
     },
     {
-      "subject": "jalebi",
-      "file": "jalebi_2.jpg",
-      "prompt": "a plate of orange crispy jalebi, Indian spiral sweets in syrup, on a dark rustic wooden table, moody side lighting, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
-      "model": "sd-turbo",
-      "steps": 4,
-      "seed": 1037
-    },
-    {
-      "subject": "jalebi",
-      "file": "jalebi_5.jpg",
-      "prompt": "a plate of orange crispy jalebi, Indian spiral sweets in syrup, top-down flat lay on a pastel coloured background, bright even light, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
-      "model": "sd-turbo",
-      "steps": 4,
-      "seed": 1148
-    },
-    {
-      "subject": "kheer",
-      "file": "kheer_1.jpg",
-      "prompt": "a bowl of creamy Indian rice pudding kheer with nuts and saffron, on a light wooden table, soft natural window light, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
+      "subject": "tandoori chicken",
+      "file": "tandoori_chicken_1.jpg",
+      "prompt": "red tandoori chicken legs with char marks, lemon wedges and sliced onion, on a light wooden table, soft natural window light, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
       "model": "sd-turbo",
       "steps": 4,
       "seed": 1000
     },
     {
-      "subject": "kheer",
-      "file": "kheer_2.jpg",
-      "prompt": "a bowl of creamy Indian rice pudding kheer with nuts and saffron, on a dark rustic wooden table, moody side lighting, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
+      "subject": "tandoori chicken",
+      "file": "tandoori_chicken_2.jpg",
+      "prompt": "red tandoori chicken legs with char marks, lemon wedges and sliced onion, on a dark rustic wooden table, moody side lighting, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
       "model": "sd-turbo",
       "steps": 4,
       "seed": 1037
     },
     {
-      "subject": "strawberry",
-      "file": "strawberry_1.jpg",
-      "prompt": "a handful of ripe red strawberries with green leaves, on a light wooden table, soft natural window light, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
+      "subject": "rasmalai",
+      "file": "rasmalai_1.jpg",
+      "prompt": "rasmalai, soft cheese discs in creamy saffron milk topped with pistachios, on a light wooden table, soft natural window light, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
       "model": "sd-turbo",
       "steps": 4,
       "seed": 1000
     },
     {
-      "subject": "strawberry",
-      "file": "strawberry_2.jpg",
-      "prompt": "a handful of ripe red strawberries with green leaves, on a dark rustic wooden table, moody side lighting, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
+      "subject": "rasmalai",
+      "file": "rasmalai_4.jpg",
+      "prompt": "rasmalai, soft cheese discs in creamy saffron milk topped with pistachios, on a rustic kitchen counter, warm morning light, shallow depth of field, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
       "model": "sd-turbo",
       "steps": 4,
-      "seed": 1037
+      "seed": 1111
     },
     {
-      "subject": "grapes",
-      "file": "grapes_1.jpg",
-      "prompt": "a bunch of fresh purple grapes, on a light wooden table, soft natural window light, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
+      "subject": "kulfi",
+      "file": "kulfi_1.jpg",
+      "prompt": "a stick of creamy kulfi Indian ice cream with pistachios, on a light wooden table, soft natural window light, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
       "model": "sd-turbo",
       "steps": 4,
       "seed": 1000
     },
     {
-      "subject": "grapes",
-      "file": "grapes_2.jpg",
-      "prompt": "a bunch of fresh purple grapes, on a dark rustic wooden table, moody side lighting, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
-      "model": "sd-turbo",
-      "steps": 4,
-      "seed": 1037
-    },
-    {
-      "subject": "watermelon",
-      "file": "watermelon_2.jpg",
-      "prompt": "a wedge of juicy red watermelon with seeds, on a dark rustic wooden table, moody side lighting, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
-      "model": "sd-turbo",
-      "steps": 4,
-      "seed": 1037
-    },
-    {
-      "subject": "watermelon",
-      "file": "watermelon_3.jpg",
-      "prompt": "a wedge of juicy red watermelon with seeds, on a clean white seamless backdrop, soft studio light, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
+      "subject": "kulfi",
+      "file": "kulfi_3.jpg",
+      "prompt": "a stick of creamy kulfi Indian ice cream with pistachios, on a clean white seamless backdrop, soft studio light, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
       "model": "sd-turbo",
       "steps": 4,
       "seed": 1074
     },
     {
-      "subject": "mango",
-      "file": "mango_1.jpg",
-      "prompt": "a ripe golden mango, whole and sliced, on a light wooden table, soft natural window light, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
+      "subject": "gajar halwa",
+      "file": "gajar_halwa_1.jpg",
+      "prompt": "a bowl of orange gajar halwa, Indian carrot pudding, with nuts, on a light wooden table, soft natural window light, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
       "model": "sd-turbo",
       "steps": 4,
       "seed": 1000
     },
     {
-      "subject": "mango",
-      "file": "mango_2.jpg",
-      "prompt": "a ripe golden mango, whole and sliced, on a dark rustic wooden table, moody side lighting, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
-      "model": "sd-turbo",
-      "steps": 4,
-      "seed": 1037
-    },
-    {
-      "subject": "pineapple",
-      "file": "pineapple_1.jpg",
-      "prompt": "a fresh whole pineapple with a cut slice, on a light wooden table, soft natural window light, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
-      "model": "sd-turbo",
-      "steps": 4,
-      "seed": 1000
-    },
-    {
-      "subject": "pineapple",
-      "file": "pineapple_2.jpg",
-      "prompt": "a fresh whole pineapple with a cut slice, on a dark rustic wooden table, moody side lighting, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
-      "model": "sd-turbo",
-      "steps": 4,
-      "seed": 1037
-    },
-    {
-      "subject": "pomegranate",
-      "file": "pomegranate_1.jpg",
-      "prompt": "a split pomegranate showing red seeds, on a light wooden table, soft natural window light, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
-      "model": "sd-turbo",
-      "steps": 4,
-      "seed": 1000
-    },
-    {
-      "subject": "pomegranate",
-      "file": "pomegranate_2.jpg",
-      "prompt": "a split pomegranate showing red seeds, on a dark rustic wooden table, moody side lighting, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
-      "model": "sd-turbo",
-      "steps": 4,
-      "seed": 1037
-    },
-    {
-      "subject": "cherries",
-      "file": "cherries_1.jpg",
-      "prompt": "a pile of glossy red cherries with stems, on a light wooden table, soft natural window light, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
-      "model": "sd-turbo",
-      "steps": 4,
-      "seed": 1000
-    },
-    {
-      "subject": "cherries",
-      "file": "cherries_2.jpg",
-      "prompt": "a pile of glossy red cherries with stems, on a dark rustic wooden table, moody side lighting, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
-      "model": "sd-turbo",
-      "steps": 4,
-      "seed": 1037
-    },
-    {
-      "subject": "kiwi",
-      "file": "kiwi_1.jpg",
-      "prompt": "kiwi fruit, whole and halved showing green flesh, on a light wooden table, soft natural window light, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
-      "model": "sd-turbo",
-      "steps": 4,
-      "seed": 1000
-    },
-    {
-      "subject": "kiwi",
-      "file": "kiwi_2.jpg",
-      "prompt": "kiwi fruit, whole and halved showing green flesh, on a dark rustic wooden table, moody side lighting, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
-      "model": "sd-turbo",
-      "steps": 4,
-      "seed": 1037
-    },
-    {
-      "subject": "papaya",
-      "file": "papaya_2.jpg",
-      "prompt": "a halved ripe papaya with orange flesh and black seeds, on a dark rustic wooden table, moody side lighting, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
-      "model": "sd-turbo",
-      "steps": 4,
-      "seed": 1037
-    },
-    {
-      "subject": "papaya",
-      "file": "papaya_3.jpg",
-      "prompt": "a halved ripe papaya with orange flesh and black seeds, on a clean white seamless backdrop, soft studio light, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
+      "subject": "gajar halwa",
+      "file": "gajar_halwa_3.jpg",
+      "prompt": "a bowl of orange gajar halwa, Indian carrot pudding, with nuts, on a clean white seamless backdrop, soft studio light, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
       "model": "sd-turbo",
       "steps": 4,
       "seed": 1074
     },
     {
-      "subject": "blueberries",
-      "file": "blueberries_1.jpg",
-      "prompt": "a bowl of fresh blueberries, on a light wooden table, soft natural window light, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
+      "subject": "thali",
+      "file": "thali_1.jpg",
+      "prompt": "an Indian thali, a round steel plate with small bowls of curries, dal, rice, roti and salad, on a light wooden table, soft natural window light, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
       "model": "sd-turbo",
       "steps": 4,
       "seed": 1000
     },
     {
-      "subject": "blueberries",
-      "file": "blueberries_2.jpg",
-      "prompt": "a bowl of fresh blueberries, on a dark rustic wooden table, moody side lighting, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
+      "subject": "thali",
+      "file": "thali_2.jpg",
+      "prompt": "an Indian thali, a round steel plate with small bowls of curries, dal, rice, roti and salad, on a dark rustic wooden table, moody side lighting, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
+      "model": "sd-turbo",
+      "steps": 4,
+      "seed": 1037
+    },
+    {
+      "subject": "pakora",
+      "file": "pakora_1.jpg",
+      "prompt": "golden crispy vegetable pakora fritters with mint chutney, on a light wooden table, soft natural window light, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
+      "model": "sd-turbo",
+      "steps": 4,
+      "seed": 1000
+    },
+    {
+      "subject": "pakora",
+      "file": "pakora_2.jpg",
+      "prompt": "golden crispy vegetable pakora fritters with mint chutney, on a dark rustic wooden table, moody side lighting, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
+      "model": "sd-turbo",
+      "steps": 4,
+      "seed": 1037
+    },
+    {
+      "subject": "lassi",
+      "file": "lassi_1.jpg",
+      "prompt": "a tall glass of creamy mango lassi with a pinch of saffron, on a light wooden table, soft natural window light, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
+      "model": "sd-turbo",
+      "steps": 4,
+      "seed": 1000
+    },
+    {
+      "subject": "lassi",
+      "file": "lassi_2.jpg",
+      "prompt": "a tall glass of creamy mango lassi with a pinch of saffron, on a dark rustic wooden table, moody side lighting, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
       "model": "sd-turbo",
       "steps": 4,
       "seed": 1037

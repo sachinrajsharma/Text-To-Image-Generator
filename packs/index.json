@@ -34,6 +34,13 @@
       "subjects": 10,
       "bytes": 7549402,
       "sha256": "f11de9a9694f40cc84a241871263f2b781ec969e1732eeb73735acd720f0746e"
+    },
+    "indian": {
+      "file": "indian.zip",
+      "photos": 159,
+      "subjects": 20,
+      "bytes": 14045062,
+      "sha256": "621cc04fe54c2738a97ed21d8a0d440c98be0e354ee1388744027d4ea2a98a24"
     }
   }
 }
