@@ -94,7 +94,7 @@ When your idea names a subject a pack covers, you get a real photo in about 0.1 
 Anything a pack does not cover falls back to the procedural renderer, so a pack only ever adds quality.
 
 ```powershell
-t2i pack list                              # what is installed (a starter pack with 184 photos ships in the repo)
+t2i pack list                              # what is installed (a starter pack with 223 photos ships in the repo)
 t2i generate "a fresh croissant" -n 2      # --backend auto (default) uses a photo when one matches
 t2i generate "a croissant" --backend procedural   # force the 3D renderer instead
 t2i pack install photos.zip                # add a pack someone made (a folder works too)
@@ -107,7 +107,7 @@ built-in subjects with SD-Turbo (about 5 to 10 minutes on a T4, not measured by 
 
 Photos made with SD-Turbo fall under the Stability AI Community License (attribution and use limits in [NOTICE](NOTICE)).
 
-The starter pack ships with the repo: **184 real photos covering 45 subjects** (about 15 MB): the 15 objects, 21 foods (pizza, burger, sandwich, pasta, sushi, salad, soup, steak, fried chicken, french fries, tacos, ramen, biryani, dosa, samosa, pancakes, donut, chocolate cake, ice cream, cookies, bread) and 9 drinks (coffee, masala chai, orange juice, smoothie, milkshake, cocktail, beer, red wine, lemonade). They were made with SD-Turbo on a free Colab T4 (about 0.6 s per image there). I looked at every photo and dropped 25 that were wrong, such as cylinders that were not vases, tangled dough that was not a croissant and bowls of sauce that were not a dosa. Dosa needed a different wording to work (a long "paper dosa" rolled on a banana leaf), which is why the generator has a `--phrase` option. Bowl, pizza, steak, fried chicken, french fries, tacos and chocolate cake have the fewest (3 each). Photos are stored at 512 px, so larger sizes are upscaled and look softer. Ready-made subject lists for the generator: `--group objects`, `--group food`, `--group drinks`. Two-word names ("french fries") and plurals or synonyms ("fries", "latte", "chai") are matched.
+The starter pack ships with the repo: **223 real photos covering 45 subjects** (about 17 MB): the 15 objects, 21 foods (pizza, burger, sandwich, pasta, sushi, salad, soup, steak, fried chicken, french fries, tacos, ramen, biryani, dosa, samosa, pancakes, donut, chocolate cake, ice cream, cookies, bread) and 9 drinks (coffee, masala chai, orange juice, smoothie, milkshake, cocktail, beer, red wine, lemonade). They were made with SD-Turbo on a free Colab T4 (about 0.6 s per image there). I looked at every photo and dropped 28 that were wrong, such as cylinders that were not vases, tangled dough that was not a croissant and bowls of sauce that were not a dosa. Dosa needed a different wording to work (a long "paper dosa" rolled on a banana leaf), which is why the generator has a `--phrase` option. Every subject now has at least 4 photos. Photos are stored at 512 px, so larger sizes are upscaled and look softer. Ready-made subject lists for the generator: `--group objects`, `--group food`, `--group drinks`. Two-word names ("french fries") and plurals or synonyms ("fries", "latte", "chai") are matched.
 
 ![starter pack](docs/photo_pack_sample.jpg)
 
