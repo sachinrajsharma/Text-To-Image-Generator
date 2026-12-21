@@ -85,6 +85,56 @@ def _mug(X, Y):
     return _rev(R, Y, X, -1.0, 0.82)
 
 
+def _tube(X, Y, w, c, half):
+    """Round-section tube along a centre line c(X) with half-width w(X)."""
+    q = w ** 2 - (Y - c) ** 2
+    return np.where(np.abs(X) < half, q, -1.0)
+
+
+def _banana(X, Y):
+    half = 1.38
+    t = np.clip(X / half, -1, 1)
+    w = 0.27 * np.clip(1 - t ** 4, 0, 1) ** 0.5
+    c = 0.42 * t ** 2 - 0.2
+    return _tube(X, Y, w, c, half)
+
+
+def _croissant(X, Y):
+    half = 1.45
+    t = np.clip(X / half, -1, 1)
+    w = 0.62 * np.clip(1 - t ** 2, 0, 1) ** 0.55 * (1 + 0.09 * np.cos(X * 13))
+    c = 0.15 - 0.55 * t ** 2
+    return _tube(X, Y, w, c, half)
+
+
+# cupcake = a revolved wrapper + three frosting tiers + a cherry, merged with max()
+_CUP_TIERS = ((0.0, 0.42, 0.88), (0.38, 0.30, 0.66), (0.66, 0.26, 0.42), (0.97, 0.17, 0.17))   # (yc, h, R0)
+
+
+def _cup_profile(Y):
+    parts = [np.where((Y > -1.0) & (Y < -0.05), 0.55 + 0.25 * (Y + 1) / 0.95, 0.0)]
+    for yc, h, r0 in _CUP_TIERS:
+        parts.append(r0 * np.sqrt(np.clip(1 - ((Y - yc) / h) ** 2, 0, 1)))
+    return parts
+
+
+def _cupcake(X, Y):
+    best = None
+    for R in _cup_profile(Y):
+        q = np.where(R > 0, R ** 2 - X ** 2, -1.0)
+        best = q if best is None else np.maximum(best, q)
+    return best
+
+
+def _bowl(X, Y):
+    R = np.where(Y > -0.6, np.sqrt(np.clip(1.3225 - (Y - 0.45) ** 2, 0, None)), 0.45)
+    return _rev(R, Y, X, -0.75, 0.45)
+
+
+def _book(X, Y):
+    return 1 - (np.abs(X) / 0.78) ** 10 - (np.abs(Y) / 1.0) ** 10
+
+
 # name: (shape, vertical extent, base colours, shininess, spec strength, bump)
 OBJECTS = {
     "apple": (_apple, 1.0, "apple", 60, 0.9, 0.0),
@@ -97,12 +147,20 @@ OBJECTS = {
     "bottle": (_bottle, 1.0, "bottle", 120, 1.0, 0.0),
     "vase": (_vase, 1.0, "vase", 80, 0.8, 0.0),
     "mug": (_mug, 0.9, "mug", 80, 0.8, 0.0),
+    "banana": (_banana, 0.5, "banana", 45, 0.55, 0.0),
+    "croissant": (_croissant, 0.8, "croissant", 20, 0.3, 0.012),
+    "cupcake": (_cupcake, 1.08, "cupcake", 40, 0.5, 0.0),
+    "bowl": (_bowl, 0.75, "bowl", 90, 0.8, 0.0),
+    "book": (_book, 1.0, "book", 12, 0.18, 0.008),
 }
-WIDTH = {"lemon": 1.3, "tomato": 1.1, "apple": 1.05, "mug": 1.2}   # horizontal half-extent, for sizing
+EXACT_FLOOR = {"banana", "croissant", "cupcake", "bowl", "book"}
+WIDTH = {"lemon": 1.3, "tomato": 1.1, "apple": 1.05, "mug": 1.2, "banana": 1.4, "croissant": 1.45, "bowl": 1.15}   # horizontal half-extent, for sizing
 ALIASES = {"cup": "mug", "coffee": "mug", "football": "ball", "soccer": "ball", "basketball": "ball",
            "sphere": "ball", "globe": "ball", "tomatoes": "tomato", "apples": "apple", "pears": "pear",
            "oranges": "orange", "lemons": "lemon", "eggs": "egg", "bottles": "bottle", "vases": "vase",
-           "mugs": "mug", "balls": "ball", "cups": "mug"}
+           "mugs": "mug", "balls": "ball", "cups": "mug", "bananas": "banana", "croissants": "croissant",
+           "cupcakes": "cupcake", "muffin": "cupcake", "muffins": "cupcake", "bowls": "bowl", "books": "book",
+           "novel": "book", "textbook": "book", "notebook": "book"}
 
 
 def detect_object(text: str) -> str | None:
@@ -117,7 +175,7 @@ def _jitter(c, rng, amount=14):
     return np.array([min(255, max(0, v + rng.uniform(-amount, amount))) for v in c], np.float32)
 
 
-def _colours(kind, rng, Y, noise, streak):
+def _colours(kind, rng, X, Y, noise, streak):
     """Return an H x W x 3 float base colour for the object."""
     H, W = Y.shape
     ones = np.ones((H, W, 1), np.float32)
@@ -147,6 +205,37 @@ def _colours(kind, rng, Y, noise, streak):
         return np.where(band, b, a * ones)
     if kind == "mug":
         return _jitter((225, 225, 230), rng) * ones
+    if kind == "banana":
+        b = _jitter((240, 205, 50), rng) * ones * (0.95 + 0.1 * noise[..., None])
+        spots = _sm(0.72, 0.86, noise)[..., None] * 0.4
+        b = b * (1 - spots) + np.array([110, 75, 30], np.float32) * spots
+        tip = _sm(1.2, 1.36, -X)[..., None]
+        stem = _sm(1.15, 1.32, X)[..., None]
+        b = b * (1 - tip) + np.array([60, 45, 25], np.float32) * tip
+        return b * (1 - stem) + np.array([120, 130, 55], np.float32) * stem
+    if kind == "croissant":
+        a, d = _jitter((214, 142, 58), rng), np.array([150, 82, 28], np.float32)
+        t = np.clip(0.5 * (np.cos(X * 13) * 0.5 + 0.5) + 0.35 * noise, 0, 1)[..., None]
+        top = np.clip((Y + 0.2) / 0.9, 0, 1)[..., None]
+        return (a * (1 - t) + d * t) * (0.82 + 0.3 * top) * ones
+    if kind == "cupcake":
+        wrap = _jitter(tuple(rng.choice([(212, 84, 118), (80, 150, 200), (235, 190, 60), (130, 190, 120)])), rng)
+        pleat = (0.78 + 0.22 * (np.sin(X * 28) * 0.5 + 0.5))[..., None]
+        frost = _jitter(tuple(rng.choice([(250, 214, 224), (252, 238, 214), (214, 190, 160)])), rng)
+        swirl = (0.93 + 0.07 * np.sin(Y * 24 + X * 3))[..., None]
+        cherry = ((X ** 2 + (Y - 0.97) ** 2) < 0.185 ** 2)[..., None]
+        base = np.where((Y < -0.05)[..., None], wrap * ones * pleat, frost * ones * swirl)
+        return np.where(cherry, np.array([185, 20, 40], np.float32), base)
+    if kind == "bowl":
+        c = _jitter((70, 120, 175), rng) * ones
+        band = (np.abs(Y - 0.2) < 0.06)[..., None]
+        return np.where(band, np.array([240, 240, 245], np.float32), c)
+    if kind == "book":
+        cov = _jitter(tuple(rng.choice([(150, 36, 40), (30, 70, 120), (40, 100, 70), (60, 50, 90)])), rng) * ones
+        spine = (X < -0.66)[..., None]
+        groove = (np.abs(X + 0.66) < 0.02)[..., None]
+        cov = np.where(spine, cov * 0.78, cov)
+        return np.where(groove, cov * 0.5, cov) * (0.94 + 0.08 * (Y + 1) / 2)[..., None]
     return _jitter((200, 60, 60), rng) * ones   # ball: stripes added below
 
 
@@ -174,6 +263,8 @@ def render_object(kind: str, values: dict, size: tuple, seed: int = 0) -> Image.
     X, Y = (xs - cx) / S, -(ys - cy) / S
     q = shape(X, Y).astype(np.float32)
     inside = q > 0
+    if kind in EXACT_FLOOR and inside.any():   # sit the object on the floor wherever its lowest point is
+        floor_line = float(np.where(inside.any(1))[0].max()) - 0.03 * S
     Z = np.where(inside, np.sqrt(np.clip(q, 0, None)), 0.0)
     if bump:
         bn = np.array(Image.fromarray((nrng.random((H2 // 4, W2 // 4)) * 255).astype(np.uint8)).resize((W2, H2), Image.BICUBIC), np.float32) / 255
@@ -207,7 +298,7 @@ def render_object(kind: str, values: dict, size: tuple, seed: int = 0) -> Image.
 
     noise = np.array(Image.fromarray((nrng.random((H2 // 6, W2 // 6)) * 255).astype(np.uint8)).resize((W2, H2), Image.BICUBIC), np.float32) / 255
     streak = np.array(Image.fromarray((nrng.random((8, max(2, W2 // 4))) * 255).astype(np.uint8)).resize((W2, H2), Image.BICUBIC), np.float32) / 255
-    base = _colours(colkind, rng, Y, noise, streak)
+    base = _colours(colkind, rng, X, Y, noise, streak)
     if kind == "ball":
         ang = np.arctan2(X, Z + 1e-3)
         base = np.where((np.sin(ang * 5) > 0.2)[..., None], np.array([245, 245, 245], np.float32), base)
@@ -266,6 +357,10 @@ def render_object(kind: str, values: dict, size: tuple, seed: int = 0) -> Image.
     return out.filter(ImageFilter.UnsharpMask(radius=1.0, percent=45, threshold=2))
 
 
+def _cup_R(y):
+    return float(max(np.max(p) for p in _cup_profile(np.array([y], np.float32)) if np.max(p) > 0))
+
+
 def _accessories(obj, kind, cx, cy, S, rng, yext):
     d = ImageDraw.Draw(obj)
     top = cy - S * (0.55 if kind == "apple" else 0.62 if kind == "tomato" else 0.82 if kind == "pear" else 0.9)
@@ -298,3 +393,28 @@ def _accessories(obj, kind, cx, cy, S, rng, yext):
         d.ellipse((cx - rx, cy - S * 0.82 - S * 0.17, cx + rx, cy - S * 0.82 + S * 0.17), fill=(245, 245, 248, 255))
         d.ellipse((cx - rx * 0.86, cy - S * 0.82 - S * 0.13, cx + rx * 0.86, cy - S * 0.82 + S * 0.13), fill=(70, 42, 28, 255))
         d.arc((cx + rx - S * 0.18, cy - S * 0.5, cx + rx + S * 0.55, cy + S * 0.35), 270, 90, fill=(218, 218, 224, 255), width=max(4, int(0.12 * S)))
+    elif kind == "bowl":
+        rx = S * 1.15
+        d.ellipse((cx - rx, cy - S * 0.45 - S * 0.25, cx + rx, cy - S * 0.45 + S * 0.25), fill=(236, 236, 242, 255))
+        d.ellipse((cx - rx * 0.93, cy - S * 0.45 - S * 0.21, cx + rx * 0.93, cy - S * 0.45 + S * 0.21), fill=(200, 188, 170, 255))
+        d.ellipse((cx - rx * 0.8, cy - S * 0.45 - S * 0.14, cx + rx * 0.8, cy - S * 0.45 + S * 0.19), fill=(232, 220, 196, 255))
+    elif kind == "book":
+        x0, x1 = cx + 0.72 * S, cx + 0.79 * S
+        d.rectangle((x0, cy - 0.97 * S, x1, cy + 0.97 * S), fill=(244, 238, 222, 255))
+        for i in range(1, 6):
+            yy = cy - 0.97 * S + i * 0.32 * S
+            d.line((x0, yy, x1, yy), fill=(200, 192, 170, 255), width=max(1, int(0.012 * S)))
+        gold = (214, 178, 80, 255)
+        d.rectangle((cx - 0.5 * S, cy - 0.62 * S, cx + 0.5 * S, cy - 0.5 * S), fill=gold)
+        d.rectangle((cx - 0.34 * S, cy - 0.38 * S, cx + 0.34 * S, cy - 0.32 * S), fill=gold)
+        d.rectangle((cx - 0.42 * S, cy + 0.72 * S, cx + 0.42 * S, cy + 0.76 * S), fill=gold)
+    elif kind == "cupcake":
+        cols = [(255, 90, 120), (90, 170, 255), (255, 214, 60), (120, 220, 130), (255, 255, 255)]
+        for _ in range(26):
+            y = rng.uniform(-0.1, 0.62)
+            Rm = _cup_R(y)
+            x = rng.uniform(-0.8, 0.8) * Rm
+            a = rng.uniform(0, math.pi)
+            dx, dy = math.cos(a) * 0.05 * S, math.sin(a) * 0.05 * S
+            px, py = cx + x * S, cy - y * S
+            d.line((px - dx, py - dy, px + dx, py + dy), fill=rng.choice(cols) + (255,), width=max(2, int(0.025 * S)))

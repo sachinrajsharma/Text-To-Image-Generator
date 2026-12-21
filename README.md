@@ -88,7 +88,7 @@ and every new install starts from that shared prior. See [CONTRIBUTING.md](CONTR
 
 ## Named objects in about a second
 
-If your idea contains a known object (`apple, pear, orange, lemon, tomato, egg, ball, bottle, vase, mug`),
+If your idea contains a known object (`apple, pear, orange, lemon, tomato, egg, ball, bottle, vase, mug, banana, croissant, cupcake, bowl, book`),
 the procedural backend draws it as a **3D-shaded object** (diffuse + specular + rim light, floor, contact shadow and
 reflection) in 0.5 to 2 seconds on a CPU, styled by the same parameters: palette sets the studio colours, lighting
 sets the light direction and mood, composition places it, contrast and grain finish it.
@@ -98,6 +98,10 @@ t2i generate "a red apple" -n 3
 ```
 
 ![objects](docs/objects.jpg)
+
+Added in 0.2.1 (banana, croissant, cupcake, bowl, book), each about 0.7 to 0.9 s at 440x440:
+
+![new objects](docs/objects_new5.jpg)
 
 These are clean stylised renders, not photographs. For photographic realism of anything else, the diffusion backend
 is the only option, and it is slow on old CPUs (see above). New objects are one small function in `t2i/objects.py`.

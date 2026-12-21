@@ -164,7 +164,10 @@ class ObjectTests(unittest.TestCase):
         self.assertEqual(detect_object("a red apple on a table"), "apple")
         self.assertEqual(detect_object("coffee cup"), "mug")
         self.assertIsNone(detect_object("bakery logo"))
-        self.assertGreaterEqual(len(OBJECTS), 10)
+        self.assertGreaterEqual(len(OBJECTS), 15)
+        for word, kind in (("a ripe banana", "banana"), ("butter croissants", "croissant"), ("birthday muffin", "cupcake"),
+                           ("a soup bowl", "bowl"), ("an old novel", "book")):
+            self.assertEqual(detect_object(word), kind)
 
     def test_every_object_renders_and_is_deterministic(self):
         from t2i.objects import OBJECTS, render_object
