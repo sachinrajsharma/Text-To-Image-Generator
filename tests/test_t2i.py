@@ -230,6 +230,17 @@ class PhotoPackTests(unittest.TestCase):
         self.assertEqual(find_subject("vanilla ice-cream", subs), "ice cream")
         self.assertEqual(find_subject("bakery logo", subs), None)
 
+    def test_bundled_pack_covers_food_and_drinks(self):
+        from t2i import photopack
+        covered = photopack.summary()
+        self.assertGreaterEqual(len(covered), 45)
+        for idea, subject in (("crispy fries", "french fries"), ("hot masala chai", "masala chai"), ("a pepperoni pizza", "pizza"),
+                              ("morning latte", "coffee"), ("chicken biryani", "biryani")):
+            hit = photopack.pick(idea, 1, (160, 120))
+            self.assertIsNotNone(hit, idea)
+            self.assertEqual(hit[1]["subject"], subject)
+            self.assertEqual(hit[0].size, (160, 120))
+
     def test_install_zip_rejects_unsafe_paths(self):
         import zipfile
         from t2i import photopack

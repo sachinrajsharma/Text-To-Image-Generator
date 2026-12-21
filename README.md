@@ -94,7 +94,7 @@ When your idea names a subject a pack covers, you get a real photo in about 0.1 
 Anything a pack does not cover falls back to the procedural renderer, so a pack only ever adds quality.
 
 ```powershell
-t2i pack list                              # what is installed (a starter pack with 66 photos ships in the repo)
+t2i pack list                              # what is installed (a starter pack with 178 photos ships in the repo)
 t2i generate "a fresh croissant" -n 2      # --backend auto (default) uses a photo when one matches
 t2i generate "a croissant" --backend procedural   # force the 3D renderer instead
 t2i pack install photos.zip                # add a pack someone made (a folder works too)
@@ -107,7 +107,7 @@ built-in subjects with SD-Turbo (about 5 to 10 minutes on a T4, not measured by 
 
 Photos made with SD-Turbo fall under the Stability AI Community License (attribution and use limits in [NOTICE](NOTICE)).
 
-The starter pack ships with the repo: **66 real photos covering all 15 subjects** (about 5 MB), made with SD-Turbo on a free Colab T4 (about 0.6 s per image there). I kept the good ones and dropped 12 that were wrong (for example cylinders that were not vases, and tangled dough that was not a croissant). Book has the fewest (5), then croissant (6). Photos are stored at 512 px, so larger sizes are upscaled and look softer. The dark-background variants show a small subject with a speckle pattern.
+The starter pack ships with the repo: **178 real photos covering 45 subjects** (about 14 MB): the 15 objects, 21 foods (pizza, burger, sandwich, pasta, sushi, salad, soup, steak, fried chicken, french fries, tacos, ramen, biryani, dosa, samosa, pancakes, donut, chocolate cake, ice cream, cookies, bread) and 9 drinks (coffee, masala chai, orange juice, smoothie, milkshake, cocktail, beer, red wine, lemonade). They were made with SD-Turbo on a free Colab T4 (about 0.6 s per image there). I looked at every photo and dropped 20 that were wrong, such as cylinders that were not vases, tangled dough that was not a croissant and a bowl of sauce that was not a dosa. **Dosa is the weakest** (2 photos, neither is a convincing dosa), and book (5) and croissant (6) have the fewest. Photos are stored at 512 px, so larger sizes are upscaled and look softer. Ready-made subject lists for the generator: `--group objects`, `--group food`, `--group drinks`. Two-word names ("french fries") and plurals or synonyms ("fries", "latte", "chai") are matched.
 
 ![starter pack](docs/photo_pack_sample.jpg)
 
