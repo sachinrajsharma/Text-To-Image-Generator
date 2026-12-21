@@ -35,14 +35,50 @@ SUBJECTS = {
     "bowl": "a single ceramic bowl",
     "book": "a single closed hardcover book",
 }
+FOOD = {
+    "pizza": "a freshly baked pepperoni pizza with melted cheese",
+    "burger": "a juicy cheeseburger with lettuce, tomato and a sesame bun",
+    "sandwich": "a toasted club sandwich cut in half",
+    "pasta": "a plate of spaghetti with tomato sauce and basil",
+    "sushi": "a set of fresh salmon and tuna sushi rolls",
+    "salad": "a fresh green salad with tomatoes, cucumber and olives",
+    "soup": "a bowl of hot creamy tomato soup with a swirl of cream",
+    "steak": "a grilled steak with grill marks and herbs",
+    "fried chicken": "crispy golden fried chicken pieces",
+    "french fries": "a serving of crispy golden french fries",
+    "tacos": "three loaded street tacos with fresh toppings",
+    "ramen": "a steaming bowl of ramen with egg and noodles",
+    "biryani": "a plate of fragrant chicken biryani with saffron rice and raita",
+    "dosa": "a crispy masala dosa with coconut chutney and sambar",
+    "samosa": "crispy golden samosas with green chutney",
+    "pancakes": "a stack of fluffy pancakes with maple syrup and berries",
+    "donut": "a glazed donut with sprinkles",
+    "chocolate cake": "a slice of rich chocolate cake with ganache",
+    "ice cream": "two scoops of ice cream in a cone",
+    "cookies": "freshly baked chocolate chip cookies",
+    "bread": "a rustic loaf of crusty sourdough bread, sliced",
+}
+DRINKS = {
+    "coffee": "a cup of cappuccino with latte art and steam",
+    "masala chai": "a glass cup of hot masala chai with spices",
+    "orange juice": "a tall glass of fresh orange juice with ice",
+    "smoothie": "a thick berry smoothie in a glass with a straw",
+    "milkshake": "a chocolate milkshake with whipped cream and a cherry",
+    "cocktail": "a colourful cocktail in a glass with ice and a garnish",
+    "beer": "a cold glass of golden beer with foam",
+    "red wine": "a glass of red wine beside a bottle",
+    "lemonade": "a glass of iced lemonade with lemon slices and mint",
+}
+GROUPS = {"objects": list(SUBJECTS), "food": list(FOOD), "drinks": list(DRINKS)}
+SUBJECTS.update(FOOD); SUBJECTS.update(DRINKS)
 # each variant is a lighting / setting, so repeated requests do not look the same
 VARIANTS = [
-    "on a light wooden table, soft natural window light",
-    "on a dark slate surface, moody side lighting, dark background",
+    "on a light wooden table, soft natural window light, close-up",
+    "on a dark rustic wooden table, moody side lighting, close-up",
     "on a clean white seamless backdrop, soft studio light",
     "on a rustic kitchen counter, warm morning light, shallow depth of field",
-    "on a pastel coloured background, bright even light",
-    "on a marble surface, elegant, soft shadows",
+    "top-down flat lay on a pastel coloured background, bright even light",
+    "on a marble surface, elegant, soft shadows, restaurant style",
 ]
 STYLE = "professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens"
 NEGATIVE = "text, watermark, logo, blurry, cartoon, illustration, 3d render, painting, deformed, extra objects"
@@ -54,6 +90,7 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--out", required=True)
     ap.add_argument("--name", default="photos")
+    ap.add_argument("--group", choices=["objects", "food", "drinks", "all"], help="a ready-made subject list")
     ap.add_argument("--subjects", help="comma list (default: all). Unknown names are used as the prompt text themselves.")
     ap.add_argument("--variants", type=int, default=4, help=f"photos per subject, max {len(VARIANTS)} distinct settings")
     ap.add_argument("--model", default="sd-turbo", choices=sorted(MODELS))
@@ -79,7 +116,12 @@ def main() -> int:
     man_path = out / "manifest.json"
     man = json.loads(man_path.read_text()) if (a.resume and man_path.exists()) else {"name": a.name, "size": a.size, "photos": []}
     done = {p["file"] for p in man["photos"]}
-    subjects = [s.strip() for s in a.subjects.split(",")] if a.subjects else list(SUBJECTS)
+    if a.subjects:
+        subjects = [s.strip() for s in a.subjects.split(",")]
+    elif a.group and a.group != "all":
+        subjects = GROUPS[a.group]
+    else:
+        subjects = list(SUBJECTS) if a.group == "all" else GROUPS["objects"]
 
     for subj in subjects:
         phrase = SUBJECTS.get(subj, subj)

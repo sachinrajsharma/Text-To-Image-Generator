@@ -218,6 +218,18 @@ class PhotoPackTests(unittest.TestCase):
             b = photopack.pick("two mangoes", 1, (64, 64), home)[1]["file"]
             self.assertNotEqual(a, b)
 
+    def test_find_subject_multiword_plural_and_synonyms(self):
+        from t2i.photopack import find_subject
+        subs = {"french fries", "masala chai", "coffee", "pizza", "cookies", "ice cream", "vase"}
+        self.assertEqual(find_subject("crispy french fries", subs), "french fries")
+        self.assertEqual(find_subject("hot masala chai", subs), "masala chai")
+        self.assertEqual(find_subject("a plate of fries", subs), "french fries")
+        self.assertEqual(find_subject("two pizzas", subs), "pizza")
+        self.assertEqual(find_subject("a chocolate chip cookie", subs), "cookies")
+        self.assertEqual(find_subject("morning latte", subs), "coffee")
+        self.assertEqual(find_subject("vanilla ice-cream", subs), "ice cream")
+        self.assertEqual(find_subject("bakery logo", subs), None)
+
     def test_install_zip_rejects_unsafe_paths(self):
         import zipfile
         from t2i import photopack

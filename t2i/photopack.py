@@ -45,14 +45,42 @@ def load_index(home: Path | None = None) -> dict:
     return index
 
 
+# everyday words that mean one of the photo subjects
+SYNONYMS = {
+    "fries": "french fries", "chips": "french fries", "hamburger": "burger", "cheeseburger": "burger", "doughnut": "donut",
+    "latte": "coffee", "cappuccino": "coffee", "espresso": "coffee", "chai": "masala chai", "tea": "masala chai",
+    "juice": "orange juice", "wine": "red wine", "shake": "milkshake", "gelato": "ice cream", "icecream": "ice cream",
+    "cake": "chocolate cake", "noodles": "ramen", "taco": "tacos", "cookie": "cookies", "pancake": "pancakes",
+}
+
+
+def _forms(w: str):
+    """The word itself, a simple singular, a simple plural, and any synonym."""
+    yield w
+    yield SYNONYMS.get(w, w)
+    if w.endswith("es"):
+        yield w[:-2]
+    if w.endswith("s"):
+        yield w[:-1]
+    else:
+        yield w + "s"
+
+
 def find_subject(text: str, subjects) -> str | None:
     try:
         from .objects import ALIASES
     except ImportError:
         ALIASES = {}
     subjects = set(subjects)
-    for w in text.lower().replace(",", " ").split():
-        for cand in (w, ALIASES.get(w, w), w[:-1] if w.endswith("s") else w, w[:-2] if w.endswith("es") else w):
+    words = text.lower().replace(",", " ").replace("-", " ").split()
+    for n in (3, 2):   # names made of several words first, e.g. "french fries", "masala chai"
+        for i in range(len(words) - n + 1):
+            phrase = " ".join(words[i:i + n])
+            for cand in _forms(phrase):
+                if cand in subjects:
+                    return cand
+    for w in words:
+        for cand in list(_forms(w)) + [ALIASES.get(w, w)]:
             if cand in subjects:
                 return cand
     return None
