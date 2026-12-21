@@ -1467,14 +1467,6 @@
       "seed": 1074
     },
     {
-      "subject": "dosa",
-      "file": "dosa_8.jpg",
-      "prompt": "paper dosa, a very long thin crispy golden brown rice pancake rolled up, served on a banana leaf with red and white chutneys, on a rustic kitchen counter, warm morning light, shallow depth of field, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
-      "model": "sd-turbo",
-      "steps": 4,
-      "seed": 1111
-    },
-    {
       "subject": "pizza",
       "file": "pizza_5.jpg",
       "prompt": "a freshly baked pepperoni pizza with melted cheese, top-down flat lay on a pastel coloured background, bright even light, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
