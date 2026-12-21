@@ -1,0 +1,3 @@
+These images were generated with Stability AI SD-Turbo / SDXL-Turbo and are subject to the Stability AI Community License.
+Powered by Stability AI. Do not use them to train or improve a foundational generative AI model.
+See https://huggingface.co/stabilityai/sd-turbo/blob/main/LICENSE.md

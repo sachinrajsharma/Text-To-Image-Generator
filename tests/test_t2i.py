@@ -182,7 +182,7 @@ class ObjectTests(unittest.TestCase):
         from t2i.studio import skipped_dims
         with tempfile.TemporaryDirectory() as d:
             st = Studio(Path(d) / "h")
-            rec = st.generate("a red apple", n=1, out_dir=Path(d) / "o", seed=1)[0]
+            rec = st.generate("a red apple", n=1, backend="procedural", out_dir=Path(d) / "o", seed=1)[0]
             self.assertEqual(rec["object"], "apple")
             self.assertIn("visual_style_and_medium", skipped_dims(rec))
             self.assertNotIn("lighting_and_atmosphere", skipped_dims(rec))
@@ -235,9 +235,9 @@ class PhotoPackTests(unittest.TestCase):
             rec = st.generate("a fresh croissant", n=1, out_dir=Path(d) / "o", seed=1)[0]
             self.assertEqual(rec["backend"], "photo")
             self.assertNotIn("lighting_and_atmosphere", set(PromptEngine().dims) - skipped_dims(rec))
-            self.assertEqual(st.generate("a red apple", n=1, out_dir=Path(d) / "o", seed=1)[0]["backend"], "procedural")
+            self.assertEqual(st.generate("bakery logo", n=1, out_dir=Path(d) / "o", seed=1)[0]["backend"], "procedural")
             with self.assertRaises(ValueError):
-                st.generate("a red apple", n=1, backend="photo", out_dir=Path(d) / "o")
+                st.generate("a purple dragon", n=1, backend="photo", out_dir=Path(d) / "o")
 
 
 if __name__ == "__main__":
