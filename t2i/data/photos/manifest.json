@@ -425,6 +425,110 @@
       "model": "sd-turbo",
       "steps": 4,
       "seed": 1111
+    },
+    {
+      "subject": "book",
+      "file": "book_10.jpg",
+      "prompt": "a single closed hardcover book, on a rustic kitchen counter, warm morning light, shallow depth of field, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
+      "model": "sd-turbo",
+      "steps": 4,
+      "seed": 1333
+    },
+    {
+      "subject": "book",
+      "file": "book_5.jpg",
+      "prompt": "a single closed hardcover book, on a pastel coloured background, bright even light, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
+      "model": "sd-turbo",
+      "steps": 4,
+      "seed": 1148
+    },
+    {
+      "subject": "book",
+      "file": "book_7.jpg",
+      "prompt": "a single closed hardcover book, on a light wooden table, soft natural window light, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
+      "model": "sd-turbo",
+      "steps": 4,
+      "seed": 1222
+    },
+    {
+      "subject": "croissant",
+      "file": "croissant_10.jpg",
+      "prompt": "a single freshly baked golden butter croissant with flaky layers, on a rustic kitchen counter, warm morning light, shallow depth of field, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
+      "model": "sd-turbo",
+      "steps": 4,
+      "seed": 1333
+    },
+    {
+      "subject": "croissant",
+      "file": "croissant_5.jpg",
+      "prompt": "a single freshly baked golden butter croissant with flaky layers, on a pastel coloured background, bright even light, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
+      "model": "sd-turbo",
+      "steps": 4,
+      "seed": 1148
+    },
+    {
+      "subject": "croissant",
+      "file": "croissant_7.jpg",
+      "prompt": "a single freshly baked golden butter croissant with flaky layers, on a light wooden table, soft natural window light, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
+      "model": "sd-turbo",
+      "steps": 4,
+      "seed": 1222
+    },
+    {
+      "subject": "croissant",
+      "file": "croissant_8.jpg",
+      "prompt": "a single freshly baked golden butter croissant with flaky layers, on a dark slate surface, moody side lighting, dark background, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
+      "model": "sd-turbo",
+      "steps": 4,
+      "seed": 1259
+    },
+    {
+      "subject": "vase",
+      "file": "vase_10.jpg",
+      "prompt": "a single ceramic vase, on a rustic kitchen counter, warm morning light, shallow depth of field, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
+      "model": "sd-turbo",
+      "steps": 4,
+      "seed": 1333
+    },
+    {
+      "subject": "vase",
+      "file": "vase_5.jpg",
+      "prompt": "a single ceramic vase, on a pastel coloured background, bright even light, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
+      "model": "sd-turbo",
+      "steps": 4,
+      "seed": 1148
+    },
+    {
+      "subject": "vase",
+      "file": "vase_6.jpg",
+      "prompt": "a single ceramic vase, on a marble surface, elegant, soft shadows, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
+      "model": "sd-turbo",
+      "steps": 4,
+      "seed": 1185
+    },
+    {
+      "subject": "vase",
+      "file": "vase_7.jpg",
+      "prompt": "a single ceramic vase, on a light wooden table, soft natural window light, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
+      "model": "sd-turbo",
+      "steps": 4,
+      "seed": 1222
+    },
+    {
+      "subject": "vase",
+      "file": "vase_8.jpg",
+      "prompt": "a single ceramic vase, on a dark slate surface, moody side lighting, dark background, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
+      "model": "sd-turbo",
+      "steps": 4,
+      "seed": 1259
+    },
+    {
+      "subject": "vase",
+      "file": "vase_9.jpg",
+      "prompt": "a single ceramic vase, on a clean white seamless backdrop, soft studio light, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
+      "model": "sd-turbo",
+      "steps": 4,
+      "seed": 1296
     }
   ]
 }
