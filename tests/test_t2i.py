@@ -366,5 +366,28 @@ class IndianMatchTests(unittest.TestCase):
         self.assertTrue(all(k in m.SUBJECTS for k in m.GROUPS["indian"]))
 
 
+class ProductFlowerMatchTests(unittest.TestCase):
+    def test_product_and_flower_names_resolve(self):
+        from t2i.photopack import find_subject
+        subs = ["laptop", "smartphone", "headphones", "sneakers", "wristwatch", "backpack", "sunglasses",
+                "perfume bottle", "handbag", "water bottle", "desk lamp", "potted plant", "skincare cream",
+                "leather boots", "gold ring", "rose", "sunflower", "tulip", "lotus", "daisy", "bottle", "mug"]
+        cases = {"a new phone": "smartphone", "running shoes": "sneakers", "a watch on a table": "wristwatch",
+                 "an iphone": "smartphone", "her purse": "handbag", "a reading lamp": "desk lamp",
+                 "a perfume": "perfume bottle", "a steel water bottle": "water bottle",
+                 "a glass bottle": "bottle", "red roses": "rose", "a field of sunflowers": "sunflower",
+                 "yellow tulips": "tulip", "a houseplant": "potted plant", "winter boots": "leather boots",
+                 "a diamond ring": "gold ring", "moisturizer": "skincare cream"}
+        for text, want in cases.items():
+            self.assertEqual(find_subject(text, subs), want, text)
+
+    def test_generator_has_products_and_flowers(self):
+        import sys
+        sys.path.insert(0, "tools")
+        import make_photo_pack as m
+        self.assertEqual((len(m.GROUPS["products"]), len(m.GROUPS["flowers"])), (20, 10))
+        self.assertTrue(all(k in m.SUBJECTS for g in ("products", "flowers") for k in m.GROUPS[g]))
+
+
 if __name__ == "__main__":
     unittest.main()

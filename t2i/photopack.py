@@ -76,6 +76,13 @@ SYNONYMS = {
     "rajma": "rajma chawal", "paratha": "aloo paratha", "golgappa": "pani puri", "puchka": "pani puri",
     "gol gappa": "pani puri", "panipuri": "pani puri", "halwa": "gajar halwa", "pakoda": "pakora",
     "bhajia": "pakora", "ras malai": "rasmalai",
+    "phone": "smartphone", "mobile": "smartphone", "iphone": "smartphone", "headphone": "headphones",
+    "earphones": "headphones", "sneaker": "sneakers", "shoes": "sneakers", "trainers": "sneakers",
+    "watch": "wristwatch", "rucksack": "backpack", "glasses": "sunglasses", "perfume": "perfume bottle",
+    "purse": "handbag", "bag": "handbag", "lamp": "desk lamp", "houseplant": "potted plant", "plant": "potted plant",
+    "moisturizer": "skincare cream", "boots": "leather boots", "boot": "leather boots", "ring": "gold ring",
+    "notebook computer": "laptop", "roses": "rose", "sunflowers": "sunflower", "tulips": "tulip",
+    "daisies": "daisy", "orchids": "orchid", "marigolds": "marigold", "hibiscuses": "hibiscus",
 }
 
 

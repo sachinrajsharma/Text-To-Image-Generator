@@ -115,10 +115,45 @@ INDIAN = {
     "pakora": "golden crispy vegetable pakora fritters with mint chutney",
     "lassi": "a tall glass of creamy mango lassi with a pinch of saffron",
 }
+PRODUCTS = {
+    "laptop": "a modern silver laptop, open, with a bright screen",
+    "smartphone": "a modern black smartphone lying flat, screen on",
+    "headphones": "a pair of black over-ear wireless headphones",
+    "sneakers": "a pair of clean white running sneakers",
+    "wristwatch": "a classic stainless steel wristwatch with a leather strap",
+    "backpack": "a navy blue canvas backpack",
+    "sunglasses": "a pair of black sunglasses",
+    "perfume bottle": "an elegant glass perfume bottle with a gold cap",
+    "handbag": "a tan leather handbag",
+    "camera": "a vintage black and silver film camera",
+    "water bottle": "a stainless steel insulated water bottle",
+    "desk lamp": "a modern minimalist desk lamp, switched on",
+    "potted plant": "a green leafy houseplant in a white ceramic pot",
+    "candle": "a lit scented candle in a glass jar",
+    "soap": "a stack of handmade natural soap bars wrapped in paper",
+    "skincare cream": "a white jar of skincare face cream with the lid beside it",
+    "wallet": "a brown leather wallet",
+    "keyboard": "a white wireless computer keyboard",
+    "gold ring": "a gold ring with a small diamond",
+    "leather boots": "a pair of brown leather boots",
+}
+FLOWERS = {
+    "rose": "a bouquet of fresh red roses with dew drops",
+    "sunflower": "a bright yellow sunflower with a dark centre",
+    "tulip": "a bunch of colourful tulips",
+    "lotus": "a pink lotus flower in bloom",
+    "marigold": "a bunch of orange marigold flowers",
+    "orchid": "a white and purple orchid on a stem",
+    "daisy": "white daisies with yellow centres",
+    "lavender": "a bunch of purple lavender flowers",
+    "hibiscus": "a red hibiscus flower in bloom",
+    "jasmine": "small white jasmine flowers on a green stem",
+}
 GROUPS = {"objects": list(SUBJECTS), "food": list(FOOD), "drinks": list(DRINKS),
-          "desserts": list(DESSERTS), "fruits": list(FRUITS), "indian": list(INDIAN)}
+          "desserts": list(DESSERTS), "fruits": list(FRUITS), "indian": list(INDIAN),
+          "products": list(PRODUCTS), "flowers": list(FLOWERS)}
 SUBJECTS.update(FOOD); SUBJECTS.update(DRINKS); SUBJECTS.update(DESSERTS); SUBJECTS.update(FRUITS)
-SUBJECTS.update(INDIAN)
+SUBJECTS.update(INDIAN); SUBJECTS.update(PRODUCTS); SUBJECTS.update(FLOWERS)
 # each variant is a lighting / setting, so repeated requests do not look the same
 VARIANTS = [
     "on a light wooden table, soft natural window light, close-up",
@@ -138,7 +173,7 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--out", required=True)
     ap.add_argument("--name", default="photos")
-    ap.add_argument("--group", choices=["objects", "food", "drinks", "desserts", "fruits", "indian", "all"], help="a ready-made subject list")
+    ap.add_argument("--group", choices=["objects", "food", "drinks", "desserts", "fruits", "indian", "products", "flowers", "all"], help="a ready-made subject list")
     ap.add_argument("--phrase", help="prompt wording to use for a single subject, e.g. --subjects dosa --phrase \"a golden dosa\"")
     ap.add_argument("--subjects", help="comma list (default: all). Unknown names are used as the prompt text themselves.")
     ap.add_argument("--variants", type=int, default=4, help=f"photos per subject, max {len(VARIANTS)} distinct settings")
