@@ -98,6 +98,7 @@ def main() -> int:
                 {"subject": subj, "file": fname, "prompt": prompt, "model": a.model, "steps": steps, "seed": seed}]
             man_path.write_text(json.dumps(man, indent=2))   # saved after every image, so --resume works
             print(f"{fname}  {time.time() - t0:.1f}s", flush=True)
+    (out / "NOTICE.txt").write_text("These images were generated with Stability AI SD-Turbo / SDXL-Turbo and are subject to the Stability AI Community License.\nPowered by Stability AI. Do not use them to train or improve a foundational generative AI model.\nSee https://huggingface.co/stabilityai/sd-turbo/blob/main/LICENSE.md\n", encoding="utf-8")
     print(f"done: {len(man['photos'])} photos in {out}. Install with: t2i pack install {out}")
     return 0
 

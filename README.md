@@ -105,6 +105,8 @@ t2i pack install photos.zip                # add a pack someone made (a folder w
 built-in subjects with SD-Turbo (about 5 to 10 minutes on a T4, not measured by me) and you can add any subjects with
 `--subjects "red rose,chocolate cake"`. A pack is just `manifest.json` plus JPEGs, around 50 KB each.
 
+Photos made with SD-Turbo fall under the Stability AI Community License (attribution and use limits in [NOTICE](NOTICE)).
+
 Honest status: the repo ships **one** real photo (a 1-step SD-Turbo croissant). The other subjects need a pack to be
 generated on a faster machine and added. Photos are stored at 512 px, so larger sizes are upscaled and look softer.
 Feedback on a photo result only teaches the subject and aspect ratio, because style settings did not affect it.
@@ -165,4 +167,9 @@ python -m unittest discover -s tests -t .
 
 ## License
 
-MIT. See [LICENSE](LICENSE).
+The code is MIT. See [LICENSE](LICENSE).
+
+The bundled photos (and any photo pack you make) are images generated with Stability AI's SD-Turbo, so they carry the
+Stability AI Community License terms: **Powered by Stability AI**, no use of the images or model to train another
+foundational generative model, and registration for commercial use of the model. The model itself is not in this repo.
+See [NOTICE](NOTICE) for the full text.

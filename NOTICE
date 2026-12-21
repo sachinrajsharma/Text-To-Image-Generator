@@ -1,0 +1,25 @@
+Text-To-Image-Generator
+Copyright (c) Sachin Sharma. The code is released under the MIT License (see LICENSE).
+
+PHOTO PACKS AND GENERATED PHOTOS
+--------------------------------
+The photographs in t2i/data/photos/ (and any pack made with tools/make_photo_pack.py) are images
+generated with Stability AI's SD-Turbo model (https://huggingface.co/stabilityai/sd-turbo).
+
+This Stability AI Model is licensed under the Stability AI Community License,
+Copyright (c) Stability AI Ltd. All Rights Reserved.
+
+Powered by Stability AI.
+
+What this means for you:
+- The model itself is NOT included in this repository. Only images it produced are included.
+- Under the Community License, the person who generates an image owns it to the extent the law allows.
+- Do not use these images, or the model, to create or improve a foundational generative AI model.
+- Use of the images must comply with Stability AI's Acceptable Use Policy (https://stability.ai/use-policy).
+- Commercial use of the MODEL (for example, if you generate your own packs for a business) requires registering at
+  https://stability.ai/community-license, and the free licence ends above US $1,000,000 annual revenue.
+- No Stability AI trademarks are licensed by this repository.
+
+Full licence text: https://huggingface.co/stabilityai/sd-turbo/blob/main/LICENSE.md
+The MIT License covers this project's code only. It does not change the Stability AI terms above.
+This notice is a good-faith summary, not legal advice.
