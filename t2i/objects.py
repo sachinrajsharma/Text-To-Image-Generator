@@ -99,12 +99,24 @@ def _banana(X, Y):
     return _tube(X, Y, w, c, half)
 
 
+_CROI_MAX = 1.32   # half-angle of the crescent (radians)
+
+
+def _croissant_fields(X, Y):
+    """Polar view of the crescent: angle along it, offset from its centre line, segment bulge, tip envelope."""
+    Xs, Yc = X * 0.72, Y + 0.5
+    phi = np.arctan2(Xs, Yc)
+    r = np.hypot(Xs, Yc)
+    env = np.clip(np.cos(np.clip(phi / _CROI_MAX, -1, 1) * math.pi / 2), 0, 1) ** 0.75
+    crest = np.abs(np.sin(phi * 4.6)) ** 0.45          # 0 in the creases between segments, 1 on a crest
+    return phi, r - 1.05, 0.7 + 0.3 * crest, env, crest
+
+
 def _croissant(X, Y):
-    half = 1.45
-    t = np.clip(X / half, -1, 1)
-    w = 0.62 * np.clip(1 - t ** 2, 0, 1) ** 0.55 * (1 + 0.09 * np.cos(X * 13))
-    c = 0.15 - 0.55 * t ** 2
-    return _tube(X, Y, w, c, half)
+    phi, d, bulge, env, _ = _croissant_fields(X, Y)
+    w = 0.56 * env ** 0.8 * bulge
+    q = w ** 2 - d ** 2
+    return np.where((np.abs(phi) < _CROI_MAX) & (w > 0.02), q, -1.0)
 
 
 # cupcake = a revolved wrapper + three frosting tiers + a cherry, merged with max()
@@ -148,13 +160,13 @@ OBJECTS = {
     "vase": (_vase, 1.0, "vase", 80, 0.8, 0.0),
     "mug": (_mug, 0.9, "mug", 80, 0.8, 0.0),
     "banana": (_banana, 0.5, "banana", 45, 0.55, 0.0),
-    "croissant": (_croissant, 0.8, "croissant", 20, 0.3, 0.012),
+    "croissant": (_croissant, 0.75, "croissant", 38, 0.5, 0.0),
     "cupcake": (_cupcake, 1.08, "cupcake", 40, 0.5, 0.0),
     "bowl": (_bowl, 0.75, "bowl", 90, 0.8, 0.0),
     "book": (_book, 1.0, "book", 12, 0.18, 0.008),
 }
 EXACT_FLOOR = {"banana", "croissant", "cupcake", "bowl", "book"}
-WIDTH = {"lemon": 1.3, "tomato": 1.1, "apple": 1.05, "mug": 1.2, "banana": 1.4, "croissant": 1.45, "bowl": 1.15}   # horizontal half-extent, for sizing
+WIDTH = {"lemon": 1.3, "tomato": 1.1, "apple": 1.05, "mug": 1.2, "banana": 1.4, "croissant": 1.7, "bowl": 1.15}   # horizontal half-extent, for sizing
 ALIASES = {"cup": "mug", "coffee": "mug", "football": "ball", "soccer": "ball", "basketball": "ball",
            "sphere": "ball", "globe": "ball", "tomatoes": "tomato", "apples": "apple", "pears": "pear",
            "oranges": "orange", "lemons": "lemon", "eggs": "egg", "bottles": "bottle", "vases": "vase",
@@ -214,10 +226,14 @@ def _colours(kind, rng, X, Y, noise, streak):
         b = b * (1 - tip) + np.array([60, 45, 25], np.float32) * tip
         return b * (1 - stem) + np.array([120, 130, 55], np.float32) * stem
     if kind == "croissant":
-        a, d = _jitter((214, 142, 58), rng), np.array([150, 82, 28], np.float32)
-        t = np.clip(0.5 * (np.cos(X * 13) * 0.5 + 0.5) + 0.35 * noise, 0, 1)[..., None]
-        top = np.clip((Y + 0.2) / 0.9, 0, 1)[..., None]
-        return (a * (1 - t) + d * t) * (0.82 + 0.3 * top) * ones
+        phi, d, bulge, env, crest = _croissant_fields(X, Y)
+        pale, gold, brown = np.array([238, 196, 120], np.float32), _jitter((222, 148, 58), rng), np.array([140, 74, 26], np.float32)
+        t = np.clip(crest ** 0.9, 0, 1)[..., None]
+        c = pale * (1 - t) + gold * t
+        flake = (0.5 + 0.5 * np.sin(phi * 46 + d * 14 + noise * 0.8))[..., None]      # fine laminated layers
+        c = c * (0.9 + 0.16 * flake)
+        toast = np.clip(0.18 * noise + 0.5 * np.clip(1 - env, 0, 1) ** 1.4 + 0.25 * np.clip((Y + 0.1) / 0.9, 0, 1) * crest, 0, 1)[..., None]
+        return (c * (1 - 0.55 * toast) + brown * 0.55 * toast) * ones
     if kind == "cupcake":
         wrap = _jitter(tuple(rng.choice([(212, 84, 118), (80, 150, 200), (235, 190, 60), (130, 190, 120)])), rng)
         pleat = (0.78 + 0.22 * (np.sin(X * 28) * 0.5 + 0.5))[..., None]
