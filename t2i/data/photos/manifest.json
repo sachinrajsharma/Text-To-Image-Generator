@@ -907,22 +907,6 @@
       "seed": 1111
     },
     {
-      "subject": "dosa",
-      "file": "dosa_3.jpg",
-      "prompt": "a crispy masala dosa with coconut chutney and sambar, on a clean white seamless backdrop, soft studio light, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
-      "model": "sd-turbo",
-      "steps": 4,
-      "seed": 1074
-    },
-    {
-      "subject": "dosa",
-      "file": "dosa_4.jpg",
-      "prompt": "a crispy masala dosa with coconut chutney and sambar, on a rustic kitchen counter, warm morning light, shallow depth of field, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
-      "model": "sd-turbo",
-      "steps": 4,
-      "seed": 1111
-    },
-    {
       "subject": "samosa",
       "file": "samosa_1.jpg",
       "prompt": "crispy golden samosas with green chutney, on a light wooden table, soft natural window light, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
@@ -1422,6 +1406,70 @@
       "subject": "lemonade",
       "file": "lemonade_4.jpg",
       "prompt": "a glass of iced lemonade with lemon slices and mint, on a rustic kitchen counter, warm morning light, shallow depth of field, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
+      "model": "sd-turbo",
+      "steps": 4,
+      "seed": 1111
+    },
+    {
+      "subject": "dosa",
+      "file": "dosa_1.jpg",
+      "prompt": "a long thin golden crispy dosa, a South Indian rice crepe, folded on a banana leaf with coconut chutney and sambar in small steel bowls, on a rustic kitchen counter, warm morning light, shallow depth of field, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
+      "model": "sd-turbo",
+      "steps": 4,
+      "seed": 1111
+    },
+    {
+      "subject": "dosa",
+      "file": "dosa_2.jpg",
+      "prompt": "masala dosa, a large crispy golden crepe rolled into a cone on a steel plate, with coconut chutney and sambar, Indian restaurant food photography, on a light wooden table, soft natural window light, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
+      "model": "sd-turbo",
+      "steps": 4,
+      "seed": 1000
+    },
+    {
+      "subject": "dosa",
+      "file": "dosa_3.jpg",
+      "prompt": "masala dosa, a large crispy golden crepe rolled into a cone on a steel plate, with coconut chutney and sambar, Indian restaurant food photography, on a dark rustic wooden table, moody side lighting, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
+      "model": "sd-turbo",
+      "steps": 4,
+      "seed": 1037
+    },
+    {
+      "subject": "dosa",
+      "file": "dosa_4.jpg",
+      "prompt": "masala dosa, a large crispy golden crepe rolled into a cone on a steel plate, with coconut chutney and sambar, Indian restaurant food photography, on a clean white seamless backdrop, soft studio light, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
+      "model": "sd-turbo",
+      "steps": 4,
+      "seed": 1074
+    },
+    {
+      "subject": "dosa",
+      "file": "dosa_5.jpg",
+      "prompt": "paper dosa, a very long thin crispy golden brown rice pancake rolled up, served on a banana leaf with red and white chutneys, on a light wooden table, soft natural window light, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
+      "model": "sd-turbo",
+      "steps": 4,
+      "seed": 1000
+    },
+    {
+      "subject": "dosa",
+      "file": "dosa_6.jpg",
+      "prompt": "paper dosa, a very long thin crispy golden brown rice pancake rolled up, served on a banana leaf with red and white chutneys, on a dark rustic wooden table, moody side lighting, close-up, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
+      "model": "sd-turbo",
+      "steps": 4,
+      "seed": 1037
+    },
+    {
+      "subject": "dosa",
+      "file": "dosa_7.jpg",
+      "prompt": "paper dosa, a very long thin crispy golden brown rice pancake rolled up, served on a banana leaf with red and white chutneys, on a clean white seamless backdrop, soft studio light, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
+      "model": "sd-turbo",
+      "steps": 4,
+      "seed": 1074
+    },
+    {
+      "subject": "dosa",
+      "file": "dosa_8.jpg",
+      "prompt": "paper dosa, a very long thin crispy golden brown rice pancake rolled up, served on a banana leaf with red and white chutneys, on a rustic kitchen counter, warm morning light, shallow depth of field, professional food and product photograph, ultra detailed, sharp focus, realistic texture, 85mm lens",
       "model": "sd-turbo",
       "steps": 4,
       "seed": 1111
